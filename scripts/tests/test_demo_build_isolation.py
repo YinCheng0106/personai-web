@@ -181,6 +181,43 @@ pathlib.Path('allowed.txt').write_text('allowed')
         self.assertIn('(deny file-read* (subpath "/Users/yincheng"))', profile)
 
     @unittest.skipUnless(sys.platform == 'darwin', 'macOS sandbox required')
+    def test_preload_forwards_loader_arguments_and_preserves_module_cache(self):
+        import shutil
+        web = Path(__file__).resolve().parents[2]
+        hook = self.root / 'observer.cjs'
+        shutil.copyfile(web / 'scripts/demo_next_env_observer.cjs', hook)
+        receipts = self.root / 'receipts'
+        receipts.mkdir(mode=0o700)
+        (self.cwd / 'fixture.cjs').write_text('global.initializations = (global.initializations || 0) + 1; module.exports = {}')
+        # Capture this/parent/isMain below the hook. Requiring the hook twice must
+        # not install a second wrapper; ordinary modules retain cache identity.
+        script = """
+const assert = require('node:assert/strict');
+const Module = require('node:module');
+const original = Module._load;
+let calls = 0;
+Module._load = function(request, parent, isMain) {
+  if (request === './fixture.cjs') {
+    assert.equal(this, Module); assert.equal(parent, module);
+    assert.equal(isMain, false); calls++;
+  }
+  return original.apply(this, arguments);
+};
+require(process.argv[1]); const wrapper = Module._load;
+require(process.argv[1]); assert.equal(Module._load, wrapper);
+assert.equal(require('./fixture.cjs'), require('./fixture.cjs'));
+assert.equal(global.initializations, 1); assert.equal(calls, 2);
+assert.equal(Module._load, wrapper);
+"""
+        env = isolation.build_environment(self.root, 'web')
+        env['PERSONAI_BUILD_ENV_RECEIPTS'] = str(receipts)
+        code = isolation.run_sandbox(self.root, self.token,
+            ['/opt/homebrew/bin/node', '-e', script, str(hook)], self.cwd, env,
+            self.root / 'forwarding.log')
+        self.assertEqual(code, 0, (self.root / 'forwarding.log').read_text())
+        self.assertEqual(list(receipts.iterdir()), [])
+
+    @unittest.skipUnless(sys.platform == 'darwin', 'macOS sandbox required')
     def test_actual_next_loader_observer_accepts_and_rejects_inputs(self):
         import shutil
         web = Path(__file__).resolve().parents[2]

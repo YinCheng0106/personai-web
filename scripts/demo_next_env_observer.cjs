@@ -2,9 +2,10 @@
  * Load with NODE_OPTIONS=--require=<explicit exported path> in the sandbox.
  * Observe and validate the real @next/env load in CLI/worker processes.
  */
-const Module = require('node:module')
-const fs = require('node:fs')
-const path = require('node:path')
+// Synchronous built-in access for the pinned Node build toolchain (Node 26).
+const Module = process.getBuiltinModule('module')
+const fs = process.getBuiltinModule('fs')
+const path = process.getBuiltinModule('path')
 
 const expected = {
   NEXT_PUBLIC_BETTER_AUTH_URL: 'https://demo.yincheng.app',
@@ -25,7 +26,7 @@ if (!s.isDirectory() || s.isSymbolicLink() || s.uid !== process.getuid() || (s.m
   throw new Error('E_ENV_OBSERVER_DESTINATION')
 }
 const load = Module._load
-Module._load = function (request, parent, isMain) {
+Module._load = function (request) {
   const original = load.apply(this, arguments)
   if (request !== '@next/env' && !request.endsWith('/@next/env/dist/index.js')) return original
   return {

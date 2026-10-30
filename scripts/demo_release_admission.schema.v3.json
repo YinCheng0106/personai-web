@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:personai:demo-release-admission:v3",
+  "title": "PersonAI unsigned cross-invocation build admission v3",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tooling_revision",
+    "sources",
+    "public_config",
+    "public_config_fingerprint",
+    "gate",
+    "trust_boundary",
+    "runtime_verification",
+    "end_to_end_verification",
+    "builds"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 3,
+      "x-diagnostic": "E_SCHEMA_VERSION"
+    },
+    "tooling_revision": {
+      "type": "string",
+      "pattern": "(?!0{40}$)[0-9a-f]{40}"
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "web",
+        "api"
+      ],
+      "properties": {
+        "web": {
+          "type": "string",
+          "pattern": "(?!0{40}$)[0-9a-f]{40}"
+        },
+        "api": {
+          "type": "string",
+          "pattern": "(?!0{40}$)[0-9a-f]{40}"
+        }
+      },
+      "additionalProperties": false
+    },
+    "public_config": {
+      "type": "object",
+      "required": [
+        "NEXT_PUBLIC_BETTER_AUTH_URL",
+        "NEXT_PUBLIC_API_BASE",
+        "NEXT_PUBLIC_WS_BASE"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "NEXT_PUBLIC_BETTER_AUTH_URL": {
+          "type": "string",
+          "x-diagnostic": "E_PUBLIC_CONFIG"
+        },
+        "NEXT_PUBLIC_API_BASE": {
+          "type": "string",
+          "x-diagnostic": "E_PUBLIC_CONFIG"
+        },
+        "NEXT_PUBLIC_WS_BASE": {
+          "type": "string",
+          "x-diagnostic": "E_PUBLIC_CONFIG"
+        }
+      }
+    },
+    "public_config_fingerprint": {
+      "type": "string",
+      "pattern": "sha256:[0-9a-f]{64}"
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "(COMPLETE|PARTIAL)"
+    },
+    "trust_boundary": {
+      "type": "string",
+      "const": "Local unsigned observations; no authenticated source-to-artifact attestation"
+    },
+    "runtime_verification": {
+      "type": "string",
+      "const": "NOT VERIFIED"
+    },
+    "end_to_end_verification": {
+      "type": "string",
+      "const": "NOT VERIFIED"
+    },
+    "builds": {
+      "type": "object",
+      "required": [
+        "web",
+        "api"
+      ],
+      "properties": {
+        "web": {
+          "type": "object",
+          "required": [
+            "receipt_format",
+            "command_id",
+            "receipt",
+            "receipt_sha256",
+            "source_manifest",
+            "source_manifest_sha256",
+            "artifact",
+            "artifact_sha256",
+            "supporting_evidence",
+            "next_build_id",
+            "output_manifest",
+            "output_manifest_sha256"
+          ],
+          "properties": {
+            "receipt_format": {
+              "type": "string"
+            },
+            "command_id": {
+              "type": "string"
+            },
+            "receipt": {
+              "type": "string",
+              "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "sha256:[0-9a-f]{64}"
+            },
+            "source_manifest": {
+              "type": "string",
+              "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+            },
+            "source_manifest_sha256": {
+              "type": "string",
+              "pattern": "sha256:[0-9a-f]{64}"
+            },
+            "artifact": {
+              "type": "string",
+              "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "pattern": "sha256:[0-9a-f]{64}"
+            },
+            "supporting_evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "sha256"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "sha256:[0-9a-f]{64}"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "next_build_id": {
+              "type": "string",
+              "pattern": "[A-Za-z0-9_-]{1,128}"
+            },
+            "output_manifest": {
+              "type": "string",
+              "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+            },
+            "output_manifest_sha256": {
+              "type": "string",
+              "pattern": "sha256:[0-9a-f]{64}"
+            }
+          },
+          "additionalProperties": false
+        },
+        "api": {
+          "type": "object",
+          "required": [
+            "receipt_format",
+            "command_id",
+            "receipt",
+            "receipt_sha256",
+            "source_manifest",
+            "source_manifest_sha256",
+            "artifact",
+            "artifact_sha256",
+            "supporting_evidence",
+            "package_version"
+          ],
+          "properties": {
+            "receipt_format": {
+              "type": "string"
+            },
+            "command_id": {
+              "type": "string"
+            },
+            "receipt": {
+              "type": "string",
+              "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+            },
+            "receipt_sha256": {
+              "type": "string",
+              "pattern": "sha256:[0-9a-f]{64}"
+            },
+            "source_manifest": {
+              "type": "string",
+              "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+            },
+            "source_manifest_sha256": {
+              "type": "string",
+              "pattern": "sha256:[0-9a-f]{64}"
+            },
+            "artifact": {
+              "type": "string",
+              "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "pattern": "sha256:[0-9a-f]{64}"
+            },
+            "supporting_evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "sha256"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "pattern": "[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,159}"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "sha256:[0-9a-f]{64}"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "package_version": {
+              "type": "string",
+              "pattern": "[0-9][a-zA-Z0-9_.+!-]{0,99}"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "x-approval": {
+    "type": "object",
+    "required": [
+      "schema_version",
+      "candidate_sha256",
+      "tooling_revision",
+      "sources",
+      "public_config",
+      "approved_commands"
+    ],
+    "properties": {
+      "schema_version": {
+        "type": "integer",
+        "const": 3,
+        "x-diagnostic": "E_SCHEMA_VERSION"
+      },
+      "candidate_sha256": {
+        "type": "string",
+        "pattern": "sha256:[0-9a-f]{64}"
+      },
+      "tooling_revision": {
+        "type": "string",
+        "pattern": "(?!0{40}$)[0-9a-f]{40}"
+      },
+      "sources": {
+        "type": "object",
+        "required": [
+          "web",
+          "api"
+        ],
+        "properties": {
+          "web": {
+            "type": "string",
+            "pattern": "(?!0{40}$)[0-9a-f]{40}"
+          },
+          "api": {
+            "type": "string",
+            "pattern": "(?!0{40}$)[0-9a-f]{40}"
+          }
+        },
+        "additionalProperties": false
+      },
+      "public_config": {
+        "type": "object",
+        "required": [
+          "NEXT_PUBLIC_BETTER_AUTH_URL",
+          "NEXT_PUBLIC_API_BASE",
+          "NEXT_PUBLIC_WS_BASE"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "NEXT_PUBLIC_BETTER_AUTH_URL": {
+            "type": "string",
+            "x-diagnostic": "E_PUBLIC_CONFIG"
+          },
+          "NEXT_PUBLIC_API_BASE": {
+            "type": "string",
+            "x-diagnostic": "E_PUBLIC_CONFIG"
+          },
+          "NEXT_PUBLIC_WS_BASE": {
+            "type": "string",
+            "x-diagnostic": "E_PUBLIC_CONFIG"
+          }
+        }
+      },
+      "approved_commands": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "string",
+          "pattern": "(web-next|web-webpack|api-wheel)"
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}
