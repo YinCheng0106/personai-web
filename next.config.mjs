@@ -1,4 +1,7 @@
 import { lstatSync } from "node:fs"
+import { verifyLocalFonts } from "./scripts/verify_local_fonts.mjs"
+
+verifyLocalFonts()
 
 const releaseId = process.env.PERSONAI_RELEASE_ID
 if (releaseId !== undefined && !/^[a-f0-9]{32}$/.test(releaseId)) {

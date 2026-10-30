@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/vercel/geist-font",
+  "release": "v1.7.2",
+  "commit": "a73329da8fc62afc917f796555202e4997f79b7c",
+  "license": "OFL-1.1",
+  "acquired_at": "2026-10-30 (Asia/Taipei)",
+  "files": {
+    "Geist-Variable.woff2": {
+      "source_url": "https://raw.githubusercontent.com/vercel/geist-font/a73329da8fc62afc917f796555202e4997f79b7c/fonts/Geist/webfonts/Geist%5Bwght%5D.woff2",
+      "git_blob_sha1": "71dab8bedba3bfef5dccd7875ed05cac44c7345d",
+      "sha256": "2ffebe993e969069a9789d15164b7715d42491b5835516c5e3b935d5f81b05f1",
+      "bytes": 69760,
+      "weight": "100 900",
+      "style": "normal",
+      "font_metadata": {
+        "family": "Geist",
+        "version": "Version 1.800",
+        "axes": {
+          "wght": {
+            "name": "Weight",
+            "min": 100,
+            "default": 400,
+            "max": 900
+          }
+        },
+        "italic_angle": 0,
+        "copyright": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)",
+        "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+        "license_url": "https://openfontlicense.org"
+      }
+    },
+    "GeistMono-Variable.woff2": {
+      "source_url": "https://raw.githubusercontent.com/vercel/geist-font/a73329da8fc62afc917f796555202e4997f79b7c/fonts/GeistMono/webfonts/GeistMono%5Bwght%5D.woff2",
+      "git_blob_sha1": "0e746fc18223dfcb107a85502a0abe1b1a02d51a",
+      "sha256": "afaacc4c5fbba89d2ebf7a02dc4070208540874592a5504d57175782fe893101",
+      "bytes": 71596,
+      "weight": "100 900",
+      "style": "normal",
+      "font_metadata": {
+        "family": "Geist Mono",
+        "version": "Version 1.700",
+        "axes": {
+          "wght": {
+            "name": "Weight",
+            "min": 100,
+            "default": 400,
+            "max": 900
+          }
+        },
+        "italic_angle": 0,
+        "copyright": "Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)",
+        "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+        "license_url": "https://openfontlicense.org"
+      }
+    },
+    "LICENSE.txt": {
+      "source_url": "https://raw.githubusercontent.com/vercel/geist-font/a73329da8fc62afc917f796555202e4997f79b7c/LICENSE.txt",
+      "git_blob_sha1": "8d003fec6b8a0f9f866ab1038579b6ea20926ac4",
+      "sha256": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+      "bytes": 4368
+    },
+    "OFL.txt": {
+      "source_url": "https://raw.githubusercontent.com/vercel/geist-font/a73329da8fc62afc917f796555202e4997f79b7c/OFL.txt",
+      "git_blob_sha1": "04e95fc550855eb44416b9db1f6722f5cb7342db",
+      "sha256": "c683bfbcc7e087f5d37a54ef628f10387c451a83ddc459b151403a164ac46c90",
+      "bytes": 4383
+    }
+  }
+}
