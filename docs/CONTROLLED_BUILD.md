@@ -1,5 +1,7 @@
 # PersonAI Phase 2B-1 — controlled build admission and evidence
 
+2026-10-30 後續：[Phase 2B-1R build isolation evidence](BUILD_ISOLATION_2B1R.md) 已完成隔離實作與實際建置觀察。API wheel 已產生，Web 仍被字型輸入阻擋；以下保留原 Phase 2B-1 歷史紀錄。
+
 本次結果為 **BLOCKED／尚不可驗收**。只有準備工作與離線證據檢查完成；未執行 Next.js production build、API wheel build、安裝、資料庫操作、服務管理或部署。這份文件不把預定輸入當成實際建置輸入。
 
 ## 來源與核准設定
