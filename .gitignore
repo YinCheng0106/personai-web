@@ -16,6 +16,12 @@
 # next.js
 /.next/
 /out/
+/.demo-releases/
+/.demo-config/
+
+# offline Python tooling bytecode
+/scripts/__pycache__/
+/scripts/tests/__pycache__/
 
 # production
 /build
