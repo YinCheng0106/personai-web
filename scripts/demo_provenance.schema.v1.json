@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:personai:demo-provenance:1",
+  "title": "PersonAI Demo Provenance v1",
+  "description": "Phase 2A offline record; semantic checks and externally reviewed approval are required. All build observations are untrusted. No build or runtime attestation is accepted.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sources",
+    "public_config",
+    "public_config_fingerprint",
+    "input_fingerprint",
+    "build_observation",
+    "build_verification",
+    "runtime_verification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "x-diagnostic": "E_SCHEMA_VERSION"
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "web",
+        "api"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "web": {
+          "type": "object",
+          "required": [
+            "commit",
+            "dirty"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "commit": {
+              "type": "string",
+              "pattern": "^(?!0{40}$)[0-9a-f]{40}$",
+              "x-diagnostic": "E_SOURCE_REVISION"
+            },
+            "dirty": {
+              "type": "boolean",
+              "x-diagnostic": "E_SOURCE_DIRTY"
+            }
+          }
+        },
+        "api": {
+          "type": "object",
+          "required": [
+            "commit",
+            "dirty"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "commit": {
+              "type": "string",
+              "pattern": "^(?!0{40}$)[0-9a-f]{40}$",
+              "x-diagnostic": "E_SOURCE_REVISION"
+            },
+            "dirty": {
+              "type": "boolean",
+              "x-diagnostic": "E_SOURCE_DIRTY"
+            }
+          }
+        }
+      }
+    },
+    "public_config": {
+      "type": "object",
+      "required": [
+        "NEXT_PUBLIC_BETTER_AUTH_URL",
+        "NEXT_PUBLIC_API_BASE",
+        "NEXT_PUBLIC_WS_BASE"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "NEXT_PUBLIC_BETTER_AUTH_URL": {
+          "type": "string",
+          "x-diagnostic": "E_PUBLIC_CONFIG"
+        },
+        "NEXT_PUBLIC_API_BASE": {
+          "type": "string",
+          "x-diagnostic": "E_PUBLIC_CONFIG"
+        },
+        "NEXT_PUBLIC_WS_BASE": {
+          "type": "string",
+          "x-diagnostic": "E_PUBLIC_CONFIG"
+        }
+      }
+    },
+    "public_config_fingerprint": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "x-diagnostic": "E_CONFIG_FINGERPRINT"
+    },
+    "input_fingerprint": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "x-diagnostic": "E_INPUT_FINGERPRINT"
+    },
+    "build_observation": {
+      "type": "object",
+      "required": [
+        "next_build_id",
+        "artifact_sha256",
+        "input_fingerprint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "next_build_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "x-diagnostic": "E_BUILD_ID"
+        },
+        "artifact_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "x-diagnostic": "E_ARTIFACT_DIGEST"
+        },
+        "input_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "x-diagnostic": "E_INPUT_FINGERPRINT"
+        }
+      }
+    },
+    "build_verification": {
+      "type": "string",
+      "const": "NOT VERIFIED",
+      "x-diagnostic": "E_TRUST_CLAIM"
+    },
+    "runtime_verification": {
+      "type": "string",
+      "const": "NOT VERIFIED",
+      "x-diagnostic": "E_TRUST_CLAIM"
+    }
+  }
+}
