@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "phase": "2C-2",
+  "profile": "demo-local",
+  "review_scope": "Agent-reviewed local consistency under user authorization; unsigned; no runtime authorization",
+  "candidate_sha256": "af1cecb151764106b10bb40867ffd49ef0477485c861ff8a3dfca852fd80bc4a",
+  "approval_sha256": "eb2bd49a1db12644f4e775aa1fad06ea6416ef34128b57c895d5ca00fbb02ca5",
+  "web_source": "edd1197302983bab8f194047c834a595cb79b06b",
+  "api_source": "3e88c665a045aafd37036e5cccdce7230bc056e6",
+  "api_lock_sha256": "b81317d20ee31eaa50a8c8b555028ef0493dd25cd38d769855ff8ebdf88e44ea",
+  "api_requirements_sha256": "1a2f450ace7627fc3280dafdfb39ce01857603bfae1e68551f095d69a3b96225",
+  "migration_manifest_sha256": "b9c718b1834324825c1e543c8fc0ed3400303fdecad7431f5b56fd079007a17a",
+  "migration_bundle_digest": "dea9c5813d9980e71af9d0c3ca470034f337c4f340a47667bcf77319a0fb99f5",
+  "web_assembly_digest": "1814d06d46069cf14a6ca2af426a5231b0a895370a49a71b146606003b02d3c3",
+  "web_manifest_file_sha256": "c18917645eb371d3fe93a3baf014a27bf7940931573643fa493abd0c029491e9",
+  "trust": "Retain this review in Git independently of assemblies. Web verification reconstructs expected files from original v4/Git/dependency evidence, not these generated digests. API hashes authorize the reviewed dependency selection only; missing wheels remain BLOCKED. Cached upstream claims are not authenticated attestations."
+}
