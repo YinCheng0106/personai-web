@@ -1,0 +1,53 @@
+{
+  "status": "NOT APPROVED",
+  "method": "Exact auth@1.6.9 generateKyselySchema API; synthetic empty PostgreSQL catalog; no real driver or betterAuth initialization",
+  "versions": {
+    "auth": "1.6.9",
+    "betterAuth": "1.6.9",
+    "kysely": "0.28.17"
+  },
+  "secretProvided": false,
+  "network": "OS DENIED",
+  "deterministicDoubleGeneration": true,
+  "sha256": "49d89b5e28296f096f7f770e6b62cf5c824cc89badfd523943e741d7ab8a790c",
+  "probes": [
+    {
+      "sql": "SHOW search_path",
+      "parameters": []
+    },
+    {
+      "sql": "SELECT schema_name FROM information_schema.schemata WHERE schema_name = $1",
+      "parameters": [
+        "personai_auth"
+      ]
+    },
+    {
+      "fixture": "empty dedicated schema"
+    },
+    {
+      "sql": "SELECT table_name FROM information_schema.tables WHERE table_schema = $1 AND table_type = 'BASE TABLE'",
+      "parameters": [
+        "personai_auth"
+      ]
+    },
+    {
+      "sql": "SHOW search_path",
+      "parameters": []
+    },
+    {
+      "sql": "SELECT schema_name FROM information_schema.schemata WHERE schema_name = $1",
+      "parameters": [
+        "personai_auth"
+      ]
+    },
+    {
+      "fixture": "empty dedicated schema"
+    },
+    {
+      "sql": "SELECT table_name FROM information_schema.tables WHERE table_schema = $1 AND table_type = 'BASE TABLE'",
+      "parameters": [
+        "personai_auth"
+      ]
+    }
+  ]
+}
