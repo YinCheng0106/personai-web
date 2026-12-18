@@ -1,5 +1,7 @@
 # PersonAI
 
+**Graduation project completed in December 2026. Maintenance has ended.** The live demo, sign-in service and public API are permanently retired. See the [portfolio](https://personai-site.vercel.app) and [local setup and limitations in Traditional Chinese](./docs/FINAL.md). Deployment notes below are historical.
+
 **English** | [繁體中文](./README.zh-TW.md)
 
 > An AI-powered personal fitness companion — real-time pose analysis, workout tracking, and body composition insights in one streamlined web app.
@@ -9,7 +11,7 @@ PersonAI is the web frontend for an AI personal trainer. It pairs a live camera-
 ## Key Features
 
 - **Live Pose Analysis** — Processes camera video locally, streams 33 pose landmarks or an explicit `pose_missing` observation to the Python backend, and renders a HUD with rep count, FSM state, joint angles, calorie estimate, and real-time form-error callouts.
-- **1v1 Exercise PK** — Authenticated two-player rooms reuse the live pose pipeline and exchange only readiness and rep-count state through a separate WebSocket.
+- **1v1 Exercise PK** — Authenticated two-player rooms reuse the live pose pipeline and use a separate WebSocket for a server-timed 10-second countdown, 60-second match, scores and results.
 - **Dashboard** — Daily metric cards, weekly activity chart, posture quality, and today's workout list at a glance.
 - **Workout History** — Activity heatmap, per-exercise summaries, and a chronological workout log.
 - **Body Profile** — Optional basic height/weight and separate body-composition measurements, with unknown values preserved and API-provided derived metrics.
@@ -23,7 +25,7 @@ PersonAI is the web frontend for an AI personal trainer. It pairs a live camera-
 - **Language:** [TypeScript](https://www.typescriptlang.org/) 5
 - **UI:** [React 19](https://react.dev/), [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) (`radix-luma` style), [HugeIcons](https://hugeicons.com/)
 - **Auth:** [better-auth](https://www.better-auth.com/) + PostgreSQL (`pg`)
-- **Camera & Pose:** [`react-camera-pro`](https://www.npmjs.com/package/react-camera-pro) + WebSocket adapter to a Python pose backend
+- **Camera & Pose:** `getUserMedia` + MediaPipe Tasks Vision + WebSocket adapter to a Python pose backend
 - **Tooling:** [Bun](https://bun.sh/) (package manager & runtime), ESLint (flat config), Prettier with `prettier-plugin-tailwindcss`
 
 ## Getting Started

@@ -1,5 +1,7 @@
 # PersonAI
 
+**畢業專題已於 2026 年 12 月完成，停止維護。** 線上展示、登入及公開 API 已永久退役。請參閱[作品介紹](https://personai-site.vercel.app)與[本機重現步驟及限制](./docs/FINAL.md)。下方部署說明僅供歷史查考。
+
 [English](./README.md) | **繁體中文**
 
 > 由 AI 驅動的個人健身夥伴 — 將即時姿勢分析、訓練紀錄與身體組成洞察整合於單一流暢的網頁應用程式中。
@@ -9,7 +11,7 @@ PersonAI 是 AI 個人教練的網頁前端。它將即時相機姿勢分析流�
 ## 主要功能
 
 - **即時姿勢分析** — 相機影像只在瀏覽器本機處理，透過 WebSocket 傳送 33 個姿勢關鍵點或明確的 `pose_missing` 訊息至 Python 後端，並以 HUD 顯示次數、FSM 狀態、關節角度、卡路里估算與即時姿勢錯誤提示。
-- **1v1 動作對戰** — 具身分驗證的雙人房沿用即時姿勢辨識流程，另一條 WebSocket 只交換準備狀態與動作次數。
+- **1v1 動作對戰** — 具身分驗證的雙人房沿用即時姿勢辨識流程，由伺服器管理 10 秒倒數、60 秒對戰與結果，雙方只同步比賽狀態與次數。
 - **儀表板** — 一目了然的每日指標卡片、週活動圖表、姿勢品質與當日訓練清單。
 - **訓練歷程** — 活動熱力圖、各動作摘要與依時序排列的訓練日誌。
 - **身體資料** — 可選填基本身高／體重，並獨立記錄身體組成量測；保留未知值，衍生指標由 API 提供。
@@ -23,7 +25,7 @@ PersonAI 是 AI 個人教練的網頁前端。它將即時相機姿勢分析流�
 - **語言：** [TypeScript](https://www.typescriptlang.org/) 5
 - **UI：** [React 19](https://react.dev/)、[Tailwind CSS v4](https://tailwindcss.com/)、[shadcn/ui](https://ui.shadcn.com/)（`radix-luma` 風格）、[HugeIcons](https://hugeicons.com/)
 - **驗證：** [better-auth](https://www.better-auth.com/) + PostgreSQL（`pg`）
-- **相機與姿勢：** [`react-camera-pro`](https://www.npmjs.com/package/react-camera-pro) + 連接 Python 姿勢後端的 WebSocket adapter
+- **相機與姿勢：** `getUserMedia` + MediaPipe Tasks Vision + 連接 Python 姿勢後端的 WebSocket adapter
 - **工具鏈：** [Bun](https://bun.sh/)（套件管理器與執行環境）、ESLint（flat config）、搭配 `prettier-plugin-tailwindcss` 的 Prettier
 
 ## 開始使用

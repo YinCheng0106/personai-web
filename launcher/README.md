@@ -1,13 +1,6 @@
-# PersonAI 展場操作
+# PersonAI 展場啟動器（歷史紀錄）
 
-在這台 Mac 登入圖形工作階段，開啟終端機。先接電，展示期間保持喚醒。
-
-```sh
-cd ~/development/personai-web
-./personai local
-```
-
-開啟 [本機版](http://localhost:3410)。請使用 localhost，讓登入網址、Cookie 和 CORS 一致。首次使用相機要允許瀏覽器存取。Local 只供這台 Mac 使用。其他裝置需改用 Public。
+展示服務已永久退役。以下流程記錄展覽當時的配置，請勿使用舊主機、憑證或通道。重現應用程式請參閱[本機重現說明](../docs/FINAL.md)。
 
 ## 12 月 17 日現場核對
 
@@ -24,7 +17,7 @@ Public 允許自行註冊。正式通道的登入與註冊依 Cloudflare 提供�
 | --- | --- |
 | `./personai prepare` | 有網路時先備好兩版 Next.js、MediaPipe 與 Python 套件。不啟動服務 |
 | `./personai local` | 先停止正式通道，再啟用本機版。失敗時也請確認通道狀態 |
-| `./personai public` | 開放 [正式網站](https://personai.yincheng.app) 和 [API](https://personai-api.yincheng.app/server)，任何人可到達登入及註冊頁 |
+| `./personai public` | 開放 當時的 Web 與 API 入口，任何人可到達登入及註冊頁 |
 | `./personai status` | 查實際 PID、監聽埠、資料庫、版本、登入和網路探測 |
 | `./personai doctor` | 加查工具、原始碼、快取、埠衝突、前次錯誤和 Cloudflare。Local 下也會匿名查正式入口是否已停止 |
 | `./personai logs` | 最近 50 筆啟停、失敗、耗時，以及受管程序退出狀態。刻意不保存原始 HTTP、SQL 及程式輸出 |
@@ -53,7 +46,7 @@ Public 允許自行註冊。正式通道的登入與註冊依 Cloudflare 提供�
 
 ## 正式通道
 
-已完成首次設定。日常只需 `./personai public`。專用 personai-production 為遠端管理的 Named Tunnel，cloudflared 直接跑在 Mac。兩筆代理 CNAME 指向同一正式通道。規則依序為 personai.yincheng.app → http://127.0.0.1:3310、personai-api.yincheng.app → http://127.0.0.1:8310，最後回 http_status:404。WSS 共用 API 路由。啟動器不寫 DNS。不要同時安裝常駐 connector 或改用舊展示憑證。
+展覽期間的設定如下。專用 personai-production 為遠端管理的 Named Tunnel，cloudflared 直接跑在 Mac。兩筆代理 CNAME 指向同一正式通道。規則依序為 personai.yincheng.app → http://127.0.0.1:3310、personai-api.yincheng.app → http://127.0.0.1:8310，最後回 http_status:404。WSS 共用 API 路由。啟動器不寫 DNS。不要同時安裝常駐 connector 或改用舊展示憑證。
 
 只有在經授權的新機器首次設定時，才需在 Cloudflare 控制台的「網路功能 → Tunnels → personai-production」確認上列路由、UUID 與 DNS，複製連接器指令，在本機終端機執行 `./personai setup`，輸入 UUID，將指令貼到隱藏輸入欄。不要貼進聊天或 shell 命令列。拒絕覆寫既有憑證。需要回復舊 DNS 時，先停止正式通道，再由獲授權的管理者依本機 cloudflare-before.json 核對舊目標，另行確認任何紀錄移除。日常切回 Local 無須改 DNS。
 
