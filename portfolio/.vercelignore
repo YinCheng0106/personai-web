@@ -1,0 +1,11 @@
+*
+!vercel.json
+!public
+!public/index.html
+!public/site.css
+!public/site.js
+!public/assets
+!public/assets/*.png
+!public/assets/*.svg
+!public/assets/*.woff2
+!public/assets/*.txt
