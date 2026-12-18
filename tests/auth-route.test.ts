@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const state = vi.hoisted(() => ({
   initialize: vi.fn(),
@@ -7,6 +7,32 @@ const state = vi.hoisted(() => ({
 }))
 
 describe("auth route initialization", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it.each(["", "invalid", "192.0.2.1, 192.0.2.2", "192.0.2.1", "2001:db8::1"])(
+    "requires a single Cloudflare IP for public auth writes (%s)",
+    async (ip) => {
+      vi.stubEnv("PERSONAI_PUBLIC_TUNNEL", "1")
+      const route = await import("@/app/api/auth/[...all]/route")
+      const headers = new Headers({ "x-forwarded-for": "192.0.2.2" })
+      if (ip) headers.set("cf-connecting-ip", ip)
+      state.handler.mockResolvedValue(new Response("ok"))
+      const request = new Request("https://example.com/api/auth/sign-up/email", {
+        method: "POST",
+        headers,
+      })
+      const valid = ip === "192.0.2.1" || ip === "2001:db8::1"
+      expect((await route.POST(request)).status).toBe(valid ? 200 : 403)
+      expect(state.handler).toHaveBeenCalledTimes(valid ? 1 : 0)
+      if (valid) {
+        const forwarded = state.handler.mock.calls[0][0]
+        expect(forwarded.headers.get("x-forwarded-for")).toBe(ip)
+      }
+    }
+  )
+
   beforeEach(() => {
     vi.resetModules()
     state.initialize.mockReset()

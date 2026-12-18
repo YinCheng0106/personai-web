@@ -103,6 +103,27 @@ describe.each([
       expect(screen.getAllByText(/未估算/).length).toBeGreaterThan(0)
     })
 
+    it("keeps the posture badge boundary at 85, including zero", async () => {
+      server.use(
+        http.get("http://localhost:8000/wk/me", () =>
+          HttpResponse.json(
+            [0, 84, 85, 100].map((score) => ({
+              ...workoutWire,
+              id: String(score),
+              form_score: score,
+            }))
+          )
+        )
+      )
+      render(<Page />)
+      for (const score of [0, 84, 85, 100]) {
+        const badge = await screen.findByText(`姿勢 ${score}`)
+        expect(badge).toHaveClass(
+          score >= 85 ? "bg-success/10" : "bg-warning/15"
+        )
+      }
+    })
+
     it("renders numeric zero as a known calorie estimate", async () => {
       routes(0)
       render(<Page />)

@@ -44,3 +44,23 @@ pnpm-debug.log*
 next-env.d.ts
 
 certificates
+
+# Private launcher state, database exports and local configuration
+.env
+.env.*
+!.env.sample
+!.env.production.example
+*.log
+*.dump
+*.partial
+*.token
+*.pw
+*.key
+*.pem
+*.db
+*.sqlite*
+keys.json
+pgdata/
+personai-runtime/
+/launcher/__pycache__/
+/.ruff_cache/

@@ -1,5 +1,7 @@
 import { expect, test, type WebSocketRoute } from "@playwright/test"
 
+import { usePoseAssets } from "./pose-assets"
+
 for (const width of [1280, 390]) {
   test.describe(`PK timer at ${width}px (mock transport)`, () => {
     test.use({ viewport: { width, height: 844 } })
@@ -27,15 +29,48 @@ for (const width of [1280, 390]) {
       await page.route("**/api/auth/token", (route) =>
         route.fulfill({ json: { token: "synthetic-pk-token" } })
       )
-      await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort())
-      await page.route("https://storage.googleapis.com/**", (route) =>
-        route.abort()
+      await usePoseAssets(page)
+      const commands: unknown[] = []
+      const resets: number[] = []
+      let frames = 0
+      let connections = 0
+      let respond = false
+      await page.routeWebSocket(
+        "ws://localhost:8000/ws/analyze/**",
+        (socket) => {
+          connections++
+          socket.onMessage((data) => {
+            const frame = JSON.parse(data.toString())
+            if (frame.action === "reset") {
+              resets.push(frames)
+              socket.send(JSON.stringify({ action: "reset", status: "ok" }))
+            } else {
+              frames++
+              if (respond)
+                socket.send(
+                  JSON.stringify({
+                    frame_id: frame.frame_id,
+                    processing_ms: 1,
+                    rep_count: 0,
+                    state: "IDLE",
+                    angles: {},
+                    tracking_state: "LOST",
+                    tracking_hints: ["MOVE_LEFT"],
+                    confidence: 0,
+                    is_visible: false,
+                    calories: null,
+                  })
+                )
+            }
+          })
+        }
       )
-      await page.routeWebSocket("ws://localhost:8000/ws/analyze/**", () => {})
       let transport!: WebSocketRoute
       await page.routeWebSocket("ws://localhost:8000/ws/pk**", (socket) => {
         transport = socket
+        socket.onMessage((data) => commands.push(JSON.parse(data.toString())))
       })
+      await page.clock.install()
       await page.goto("/pk")
       await page.getByLabel("4 位數房號").fill("1234")
       await page.getByRole("button", { name: "加入", exact: true }).click()
@@ -52,10 +87,40 @@ for (const width of [1280, 390]) {
         })
       )
       const ready = page.getByRole("button", { name: "準備完成" })
+      await expect(ready).toBeDisabled()
+      await expect.poll(() => frames, { timeout: 15000 }).toBeGreaterThan(0)
+      await expect(ready).toBeDisabled()
+      respond = true
       await expect(ready).toBeEnabled()
+      expect(commands).toEqual([])
+      const preview = await page.locator("video").evaluateHandle((video) => ({
+        element: video,
+        track: (
+          (video as HTMLVideoElement).srcObject as MediaStream
+        ).getVideoTracks()[0],
+      }))
+      const checkPreview = async () => {
+        await expect(page.locator("video")).toBeVisible()
+        expect(
+          await preview.evaluate(
+            ({ element, track }) =>
+              element === document.querySelector("video") &&
+              (
+                (element as HTMLVideoElement).srcObject as MediaStream
+              ).getVideoTracks()[0] === track &&
+              track.readyState === "live"
+          )
+        ).toBe(true)
+        expect(connections).toBe(1)
+      }
+      await checkPreview()
       await ready.click()
-      await page.clock.install({ time: new Date("2026-10-15T00:00:00Z") })
-      await page.clock.pauseAt(new Date("2026-10-15T00:00:01Z"))
+      await expect
+        .poll(() => commands)
+        .toEqual([{ type: "READY", ready: true }])
+      await page.clock.pauseAt(
+        new Date((await page.evaluate(() => Date.now())) + 300)
+      )
       const timing = {
         server_time_ms: 1_000_000,
         starts_at_ms: 1_010_000,
@@ -70,14 +135,16 @@ for (const width of [1280, 390]) {
         })
       )
       await expect(page.getByText("準備開始！")).toBeVisible()
+      await expect(page.getByText("請稍微向左移動")).toBeVisible()
+      await checkPreview()
       await page.screenshot({
         path: testInfo.outputPath("countdown.png"),
         fullPage: true,
       })
       await page.clock.fastForward(10_000)
-      await expect(
-        page.getByRole("main").getByText("0", { exact: true })
-      ).toBeVisible()
+      await expect(page.getByRole("timer")).toHaveText(/^0$/)
+      expect(resets).toHaveLength(0)
+      expect(commands).toEqual([{ type: "READY", ready: true }])
       await expect(page.getByText("你的分數")).toHaveCount(0)
       transport.send(
         JSON.stringify({
@@ -88,6 +155,9 @@ for (const width of [1280, 390]) {
         })
       )
       await expect(page.getByText("01:00")).toBeVisible()
+      await expect(page.getByText("即時姿勢辨識中")).toBeVisible()
+      expect(resets).toHaveLength(1)
+      await checkPreview()
       await page.clock.fastForward(60_000)
       await expect(page.getByText("00:00")).toBeVisible()
       transport.send(
@@ -99,6 +169,11 @@ for (const width of [1280, 390]) {
         })
       )
       await expect(page.getByText("你贏了！")).toBeVisible()
+      expect(await preview.evaluate(({ track }) => track.readyState)).toBe(
+        "ended"
+      )
+      await expect(page.locator("video")).toHaveCount(0)
+      expect(commands).toEqual([{ type: "READY", ready: true }])
       await expect(
         page.getByRole("main").getByText("4", { exact: true })
       ).toBeVisible()

@@ -20,6 +20,7 @@ describe("WebSocket event boundaries", () => {
       onClose: vi.fn(),
       onError: vi.fn(),
       onFrame: vi.fn(),
+      onReset: vi.fn(),
       onServerError: vi.fn(),
     }
     connectAnalyzeSocket("pushup", "jwt", handlers)
@@ -28,6 +29,10 @@ describe("WebSocket event boundaries", () => {
     socket.receiveRaw("not JSON")
     socket.receive(null)
     socket.receive({ state: null })
+    socket.receive({ action: "reset", status: "failed" })
+    expect(handlers.onReset).not.toHaveBeenCalled()
+    socket.receive({ action: "reset", status: "ok" })
+    expect(handlers.onReset).toHaveBeenCalledOnce()
     socket.receive({ error: "Invalid pose message" })
     expect(handlers.onFrame).not.toHaveBeenCalled()
     expect(handlers.onServerError).toHaveBeenCalledExactlyOnceWith(

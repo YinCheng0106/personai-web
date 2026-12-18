@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+umask 077
+cd "$(dirname "$0")"
+exec /opt/homebrew/bin/python3.12 -IB launcher/main.py "$@"

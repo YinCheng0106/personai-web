@@ -30,6 +30,7 @@ export function normalizeFrame(frame: ServerFrame): PoseData {
 
 export type AnalyzeSocketHandlers = {
   onFrame: (data: PoseData) => void
+  onReset?: () => void
   onOpen?: () => void
   onClose?: () => void
   onError?: (err: Event) => void
@@ -84,7 +85,15 @@ export function connectAnalyzeSocket(
   ws.onerror = (e) => handlers.onError?.(e)
   ws.onmessage = (e) => {
     try {
-      const parsed = JSON.parse(e.data) as ServerFrame & { error?: string }
+      const parsed = JSON.parse(e.data) as ServerFrame & {
+        error?: string
+        action?: string
+        status?: string
+      }
+      if (parsed.action === "reset") {
+        if (parsed.status === "ok") handlers.onReset?.()
+        return
+      }
       if (parsed.error) {
         handlers.onServerError?.(parsed.error)
         return
