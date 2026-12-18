@@ -1,46 +1,26 @@
-import { useEffect } from "react"
-import { render, screen, waitFor } from "@testing-library/react"
+import { act, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-vi.mock("react-camera-pro", () => ({
-  Camera: function Camera({
-    videoReadyCallback,
-  }: {
-    videoReadyCallback: () => void
-  }) {
-    useEffect(() => {
-      videoReadyCallback()
-    }, [videoReadyCallback])
-    return <video data-testid="camera-video" />
-  },
-}))
 import { CameraFrame } from "@/components/fitness/camera-frame"
+import { cameraStream, installCamera } from "./helpers/camera"
+import { deferred } from "./helpers/fixtures"
 
-let getUserMedia: ReturnType<typeof vi.fn>
-let query: ReturnType<typeof vi.fn>
+let camera: ReturnType<typeof installCamera>
 beforeEach(() => {
-  getUserMedia = vi.fn()
-  query = vi.fn().mockResolvedValue({ state: "prompt" })
-  vi.stubGlobal("navigator", {
-    userAgent: "test",
-    mediaDevices: { getUserMedia },
-    permissions: { query },
-  })
-  vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-    callback(0)
-    return 1
-  })
+  camera = installCamera()
 })
-afterEach(() => vi.unstubAllGlobals())
-
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
 describe("camera permission UI with browser APIs replaced", () => {
   it("does not request camera access while inactive", () => {
     const ready = vi.fn()
     render(<CameraFrame active={false} onVideoReady={ready} />)
     expect(screen.getByText("相機尚未啟動")).toBeVisible()
     expect(ready).toHaveBeenCalledWith(null)
-    expect(getUserMedia).not.toHaveBeenCalled()
+    expect(camera.getUserMedia).not.toHaveBeenCalled()
   })
 
   it("explains unsupported browsers without offering an unusable permission button", async () => {
@@ -52,24 +32,76 @@ describe("camera permission UI with browser APIs replaced", () => {
     ).not.toBeInTheDocument()
   })
 
-  it("requests video only, stops probe tracks, and reports the mounted video", async () => {
-    const user = userEvent.setup()
-    const stop = vi.fn()
-    getUserMedia.mockResolvedValue({ getTracks: () => [{ stop }] })
+  it("owns exactly one video-only stream until unmount and waits for playback", async () => {
+    const { track, stream } = cameraStream()
+    camera.getUserMedia.mockResolvedValue(stream)
+    const playback = deferred<void>()
+    camera.play.mockReturnValue(playback.promise)
     const ready = vi.fn()
-    render(<CameraFrame active onVideoReady={ready} />)
-    await user.click(
-      await screen.findByRole("button", { name: "授權使用相機" })
+    const { container, unmount } = render(
+      <CameraFrame active onVideoReady={ready} />
     )
-    expect(getUserMedia).toHaveBeenCalledExactlyOnceWith({
+    await userEvent
+      .setup()
+      .click(await screen.findByRole("button", { name: "授權使用相機" }))
+    expect(camera.getUserMedia).toHaveBeenCalledExactlyOnceWith({
       video: { facingMode: "user" },
       audio: false,
     })
-    expect(stop).toHaveBeenCalledOnce()
+    const video = container.querySelector("video")!
+    expect(video.srcObject).toBe(stream)
+    expect(video.muted && video.playsInline).toBe(true)
+    expect(video).toHaveClass("-scale-x-100", "object-cover")
+    expect(ready).not.toHaveBeenCalledWith(video)
+    await act(async () => playback.resolve())
+    expect(ready).toHaveBeenCalledWith(video)
+    expect(track.stop).not.toHaveBeenCalled()
+    unmount()
+    expect(track.stop).toHaveBeenCalledOnce()
+    expect(video.srcObject).toBeNull()
+    expect(ready).toHaveBeenLastCalledWith(null)
+  })
+
+  it("keeps the pre-granted PK path and releases an ended track", async () => {
+    camera.query.mockResolvedValue({ state: "granted" })
+    const { track, stream } = cameraStream()
+    camera.getUserMedia.mockResolvedValue(stream)
+    const ready = vi.fn()
+    const { container } = render(<CameraFrame active onVideoReady={ready} />)
     await waitFor(() =>
-      expect(ready).toHaveBeenCalledWith(screen.getByTestId("camera-video"))
+      expect(ready).toHaveBeenCalledWith(expect.any(HTMLVideoElement))
     )
-    expect(screen.queryByText("相機啟動中…")).not.toBeInTheDocument()
+    act(() => track.dispatchEvent(new Event("ended")))
+    expect(ready).toHaveBeenLastCalledWith(null)
+    expect(track.stop).toHaveBeenCalledOnce()
+    expect(container.querySelector("video")?.srcObject ?? null).toBeNull()
+    expect(screen.getByText("相機啟用失敗")).toBeVisible()
+  })
+
+  it("stops a late stream after unmount", async () => {
+    const { track, stream } = cameraStream()
+    const pending = deferred<typeof stream>()
+    camera.getUserMedia.mockReturnValue(pending.promise)
+    const { unmount } = render(<CameraFrame active />)
+    await userEvent
+      .setup()
+      .click(await screen.findByRole("button", { name: "授權使用相機" }))
+    unmount()
+    await act(async () => pending.resolve(stream))
+    expect(track.stop).toHaveBeenCalledOnce()
+    expect(camera.play).not.toHaveBeenCalled()
+  })
+
+  it("releases the stream on playback failure", async () => {
+    const { track, stream } = cameraStream()
+    camera.getUserMedia.mockResolvedValue(stream)
+    camera.play.mockRejectedValue(new Error("Playback failed"))
+    render(<CameraFrame active />)
+    await userEvent
+      .setup()
+      .click(await screen.findByRole("button", { name: "授權使用相機" }))
+    expect(await screen.findByText("相機啟用失敗")).toBeVisible()
+    expect(track.stop).toHaveBeenCalledOnce()
   })
 
   it.each([
@@ -78,11 +110,12 @@ describe("camera permission UI with browser APIs replaced", () => {
     ["NotReadableError", "相機啟用失敗"],
     ["UnknownError", "相機啟用失敗"],
   ])("explains %s and permits a retry", async (name, title) => {
-    getUserMedia
+    camera.getUserMedia
       .mockRejectedValueOnce(new DOMException("Device failure", name))
-      .mockResolvedValueOnce({ getTracks: () => [] })
+      .mockResolvedValueOnce(cameraStream().stream)
     const user = userEvent.setup()
-    render(<CameraFrame active />)
+    const ready = vi.fn()
+    render(<CameraFrame active onVideoReady={ready} />)
     await user.click(
       await screen.findByRole("button", { name: "授權使用相機" })
     )
@@ -92,15 +125,31 @@ describe("camera permission UI with browser APIs replaced", () => {
         name: name === "NotAllowedError" ? "重新請求權限" : "授權使用相機",
       })
     )
-    expect(await screen.findByTestId("camera-video")).toBeVisible()
+    await waitFor(() =>
+      expect(ready).toHaveBeenCalledWith(expect.any(HTMLVideoElement))
+    )
+    expect(camera.getUserMedia).toHaveBeenCalledTimes(2)
   })
 
-  it("falls back to an explicit prompt when the Permissions API cannot query cameras", async () => {
-    query.mockRejectedValue(new Error("Unsupported permission"))
+  it("keeps a usable prompt when a browser has no permissions.query", async () => {
+    vi.stubGlobal("navigator", {
+      userAgent: "test",
+      mediaDevices: { getUserMedia: camera.getUserMedia },
+      permissions: {},
+    })
     render(<CameraFrame active />)
     expect(
       await screen.findByRole("button", { name: "授權使用相機" })
     ).toBeEnabled()
-    expect(getUserMedia).not.toHaveBeenCalled()
+    expect(camera.getUserMedia).not.toHaveBeenCalled()
+  })
+
+  it("falls back to an explicit prompt when the Permissions API cannot query cameras", async () => {
+    camera.query.mockRejectedValue(new Error("Unsupported permission"))
+    render(<CameraFrame active />)
+    expect(
+      await screen.findByRole("button", { name: "授權使用相機" })
+    ).toBeEnabled()
+    expect(camera.getUserMedia).not.toHaveBeenCalled()
   })
 })

@@ -1,0 +1,47 @@
+{
+  "schema_version": 4,
+  "profiles": {
+    "demo-local": {
+      "public_config": {
+        "NEXT_PUBLIC_BETTER_AUTH_URL": "http://127.0.0.1:3100",
+        "NEXT_PUBLIC_API_BASE": "http://127.0.0.1:8100",
+        "NEXT_PUBLIC_WS_BASE": "ws://127.0.0.1:8100"
+      },
+      "server_contract": {
+        "BETTER_AUTH_URL": "http://127.0.0.1:3100",
+        "BETTER_AUTH_TRUSTED_ORIGINS": "http://127.0.0.1:3100",
+        "AUTH_ISSUER": "http://127.0.0.1:3100",
+        "AUTH_AUDIENCE": "personai-api",
+        "AUTH_JWKS_URL": "http://127.0.0.1:3100/api/auth/jwks",
+        "CORS_ORIGINS": "http://127.0.0.1:3100"
+      },
+      "planned_database": {
+        "host": "127.0.0.1",
+        "port": 55433,
+        "database": "personai_demo_release",
+        "provisioned": false
+      }
+    },
+    "demo-public": {
+      "public_config": {
+        "NEXT_PUBLIC_BETTER_AUTH_URL": "https://demo.yincheng.app",
+        "NEXT_PUBLIC_API_BASE": "https://api-demo.yincheng.app",
+        "NEXT_PUBLIC_WS_BASE": "wss://api-demo.yincheng.app"
+      },
+      "server_contract": {
+        "BETTER_AUTH_URL": "https://demo.yincheng.app",
+        "BETTER_AUTH_TRUSTED_ORIGINS": "https://demo.yincheng.app",
+        "AUTH_ISSUER": "https://demo.yincheng.app",
+        "AUTH_AUDIENCE": "personai-api",
+        "AUTH_JWKS_URL": "https://demo.yincheng.app/api/auth/jwks",
+        "CORS_ORIGINS": "https://demo.yincheng.app"
+      },
+      "planned_database": {
+        "host": "127.0.0.1",
+        "port": 55433,
+        "database": "personai_demo_release",
+        "provisioned": false
+      }
+    }
+  }
+}

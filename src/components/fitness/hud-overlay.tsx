@@ -1,10 +1,42 @@
+import { useEffect, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
+import { ScanLine, TriangleAlert } from "lucide-react"
 import { RepCounter } from "./rep-counter"
 import { FsmStateIndicator } from "./fsm-state-indicator"
-import { ExerciseType, EXERCISE_LABEL, EXERCISE_ICONS } from "@/types/pose"
-import type { PoseData } from "@/types/pose"
+import {
+  EXERCISE_LABEL,
+  EXERCISE_ICONS,
+  type ExerciseType,
+  type PoseData,
+} from "@/types/pose"
 import { formatCalories } from "@/lib/format"
-import { TRACKING_HINT_LABEL } from "@/lib/constants"
+import { FORM_ERROR_LABEL, TRACKING_HINT_LABEL } from "@/lib/constants"
+import { cn } from "@/lib/utils"
+
+// Presentation order only. Keep the full error list and event counts intact.
+const priority: Record<ExerciseType, string[]> = {
+  squat: ["SQUAT_KNEE_VALGUS", "SQUAT_TORSO_LEAN", "SQUAT_DEPTH_INSUFFICIENT"],
+  pushup: ["PUSHUP_HIP_SAG", "PUSHUP_HIP_PIKE", "PUSHUP_DEPTH_INSUFFICIENT"],
+}
+
+function feedback(pose: PoseData, exercise: ExerciseType) {
+  const hint = pose.trackingHints[0]
+  if (hint)
+    return { tracking: true, message: TRACKING_HINT_LABEL[hint] ?? hint }
+  if (pose.trackingState !== "ACTIVE") {
+    const message = {
+      ACQUIRING: "正在偵測姿勢，請保持全身入鏡",
+      PAUSED: "追蹤暫停，請保持全身入鏡",
+      LOST: TRACKING_HINT_LABEL.POSE_NOT_FOUND,
+    }[pose.trackingState]
+    return { tracking: true, message }
+  }
+  if (!pose.formErrors.length) return null
+  const error =
+    priority[exercise].find((code) => pose.formErrors.includes(code)) ??
+    [...pose.formErrors].sort()[0]
+  return { tracking: false, message: FORM_ERROR_LABEL[error] ?? error }
+}
 
 type Props = {
   pose: PoseData
@@ -12,55 +44,67 @@ type Props = {
 }
 
 export function HUDOverlay({ pose, exerciseLabel }: Props) {
-  const firstTrackingHint = pose.trackingHints[0]
-  const trackingMessage = firstTrackingHint
-    ? (TRACKING_HINT_LABEL[firstTrackingHint] ?? firstTrackingHint)
-    : pose.trackingState === "ACTIVE"
-      ? null
-      : "目前無法分析姿勢"
+  const notice = feedback(pose, exerciseLabel)
+  const Icon = notice?.tracking ? ScanLine : TriangleAlert
+
+  // Show corrections immediately, but wait for stable text before announcing it.
+  const message = notice?.message
+  const [announced, setAnnounced] = useState<string>()
+  useEffect(() => {
+    const timer = setTimeout(() => setAnnounced(message), 400)
+    return () => clearTimeout(timer)
+  }, [message])
 
   return (
-    <>
-      {trackingMessage ? (
+    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-2 p-3 text-white md:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-sm font-semibold backdrop-blur-md">
+          <HugeiconsIcon icon={EXERCISE_ICONS[exerciseLabel]} size={16} />
+          {EXERCISE_LABEL[exerciseLabel]}
+        </div>
+        <div className="rounded-full bg-background">
+          <FsmStateIndicator state={pose.state} />
+        </div>
+        <div className="rounded-xl bg-black/70 px-3 py-1.5 text-right text-sm font-semibold tabular-nums backdrop-blur-md md:text-lg">
+          <span className="sr-only">熱量</span>
+          {formatCalories(pose.calories)}
+        </div>
+      </div>
+      <div className="flex items-end gap-2 md:gap-4">
+        <RepCounter
+          reps={pose.reps}
+          className="shrink-0 bg-black/80 px-3 py-2 md:px-5 md:py-3"
+        />
         <div
-          className="pointer-events-none absolute inset-x-6 top-1/2 z-10 -translate-y-1/2 rounded-xl bg-black/70 px-4 py-3 text-center text-sm font-semibold text-white backdrop-blur-md"
-          aria-live="polite"
+          role="status"
+          aria-atomic="true"
+          aria-busy={!!message && message !== announced}
+          className="min-w-0"
         >
-          {trackingMessage}
-        </div>
-      ) : null}
-      <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-3 md:inset-x-6 md:top-6">
-        <div className="flex gap-2">
-          <span className="inline-flex items-center rounded-full bg-white/55 px-3 py-1 text-sm font-semibold tracking-wider text-white uppercase backdrop-blur-md">
-            <HugeiconsIcon
-              icon={EXERCISE_ICONS[exerciseLabel]}
-              className="shrink-0"
-              size={16}
-            />
-            <span className="ml-1">{EXERCISE_LABEL[exerciseLabel]}</span>
-          </span>
-        </div>
-        <FsmStateIndicator state={pose.state} />
-        <div className="rounded-xl bg-black/55 px-3 py-2 text-right text-white backdrop-blur-md">
-          <div className="text-[10px] tracking-[0.2em] text-white/60 uppercase">
-            Calories
-          </div>
-          <div className="text-lg font-semibold tabular-nums">
-            {formatCalories(pose.calories)}
-          </div>
-        </div>
-      </div>
-      <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 md:inset-x-6 md:bottom-6">
-        <RepCounter reps={pose.reps} />
-        <div className="rounded-xl bg-black/55 px-3 py-2 text-white backdrop-blur-md">
-          <div className="text-[10px] tracking-[0.2em] text-white/60 uppercase">
-            Confidence
-          </div>
-          <div className="text-lg font-semibold tabular-nums">
-            {(pose.confidence * 100).toFixed(0)}%
-          </div>
+          {notice && (
+            <div
+              className={cn(
+                "flex max-w-2xl items-center gap-2 rounded-2xl px-3 py-2.5 text-lg leading-snug font-bold text-balance wrap-anywhere backdrop-blur-md md:gap-3 md:px-5 md:py-3 md:text-2xl",
+                notice.tracking
+                  ? "bg-black/80 text-white"
+                  : "bg-warning text-warning-foreground"
+              )}
+            >
+              <Icon
+                aria-hidden
+                className={cn(
+                  "size-6 shrink-0 md:size-8",
+                  notice.tracking && "text-info"
+                )}
+              />
+              <span className="sr-only">
+                {notice.tracking ? "追蹤提示" : "姿勢提醒"}
+              </span>
+              <span>{notice.message}</span>
+            </div>
+          )}
         </div>
       </div>
-    </>
+    </div>
   )
 }

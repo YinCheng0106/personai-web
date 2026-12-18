@@ -1,0 +1,5 @@
+{
+  "NEXT_PUBLIC_BETTER_AUTH_URL": "https://demo.yincheng.app",
+  "NEXT_PUBLIC_API_BASE": "https://api-demo.yincheng.app",
+  "NEXT_PUBLIC_WS_BASE": "wss://api-demo.yincheng.app"
+}

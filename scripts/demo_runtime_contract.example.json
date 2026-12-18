@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "profile": "demo-local",
+  "root": "/Users/yincheng/.local/share/personai-runtime/demo-local",
+  "public_config": {
+    "NEXT_PUBLIC_BETTER_AUTH_URL": "http://127.0.0.1:3100",
+    "NEXT_PUBLIC_API_BASE": "http://127.0.0.1:8100",
+    "NEXT_PUBLIC_WS_BASE": "ws://127.0.0.1:8100"
+  },
+  "web": {
+    "file": "releases/PENDING_ASSEMBLY/web-next-output.tar.gz",
+    "sha256": "PENDING_REVIEWED_DIGEST",
+    "build_id": "PENDING_NEW_LOCAL_BUILD_ID",
+    "public_config_fingerprint": "sha256:54aa4d8ca3e770b242a24669808b35ecc5fd7110fac544f739df24805251ce33"
+  },
+  "api": {
+    "file": "releases/PENDING_ASSEMBLY/personai_api-0.0.1-py3-none-any.whl",
+    "sha256": "aa9bfc8d27bd9ac75e5954e77eae4529fa9a60cc38c79d2c15eeecd81beaad4f"
+  },
+  "web_env": "secrets/web.json",
+  "api_env": "secrets/api.json",
+  "dependencies": {
+    "file": "releases/PENDING_ASSEMBLY/runtime-files.json",
+    "sha256": "PENDING_REVIEWED_DIGEST"
+  },
+  "migration": {
+    "file": "state/migration-metadata.json",
+    "sha256": "PENDING_REVIEWED_DIGEST"
+  },
+  "observation": {
+    "ports": {
+      "web": 3100,
+      "api": 8100,
+      "database": 55433
+    },
+    "listeners": null,
+    "existing_processes": null
+  }
+}

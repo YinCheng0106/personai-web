@@ -29,6 +29,7 @@ export class ApiError extends Error {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const token = await getAccessToken()
+  init?.signal?.throwIfAborted()
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {
@@ -241,8 +242,9 @@ export const api = {
     }))
   },
 
-  async postWorkoutRecord(payload: WorkoutRecordInput) {
+  async postWorkoutRecord(payload: WorkoutRecordInput, signal?: AbortSignal) {
     const item = await request<WorkoutWire>("/wk/me/record", {
+      signal,
       method: "POST",
       body: JSON.stringify({
         exercise_type: payload.exercise,

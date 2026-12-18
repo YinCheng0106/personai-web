@@ -1,0 +1,12 @@
+{
+  "../personai-api/alembic.ini": "85d08fc167caaffc7f1c69cd8a0aa9fdb736fe05e5118ccb8e3e699c63464bfe",
+  "../personai-api/pyproject.toml": "cf8d6e53c237227de9f0d6ba2fc205dc6e0f684f1d4171be369242d1fe945b52",
+  "../personai-api/alembic/env.py": "fd01e3a2aa8ccd6057c6fcac860ef50d9c16f13a50e67d6be87cb18783e977c6",
+  "../personai-api/alembic/versions/0001_create_application_tables.py": "593b51eddea91a9600755484aea012e7df5105e428b5c0081ce95c48d97a93e1",
+  "../personai-api/alembic/versions/0002_protect_public_tables.py": "b0f57e71ce3e53065cda4c97790579713f4c708ae6228c71f6af021806cd889f",
+  "../personai-api/alembic/versions/0003_create_body_profile_architecture.py": "a5a624cbfeb715459ff0b1e49ac7f5cafbe42269b9772cd9b42c0e0f73a87149",
+  "../personai-api/alembic/versions/0004_make_workout_calories_nullable.py": "808ced57d4720647a51dc574b09e3f5269cbf355cd7f0c722316c4c8e9f9efbe",
+  "src/lib/auth.ts": "bea6ded24019b9850ca7c916b24a3ce091b1014c1b3cdd0e8ad7f7af111dc3a9",
+  "config/database/demo-local/20-better-auth.generated.NOT_APPROVED.sql": "49d89b5e28296f096f7f770e6b62cf5c824cc89badfd523943e741d7ab8a790c",
+  "config/database/demo-local/30-runtime-grants-rls.sql": "3365a7343a72b5d9832bccb47e6a7e368fd57fd44a792df9753c3e4e4c58b5fc"
+}

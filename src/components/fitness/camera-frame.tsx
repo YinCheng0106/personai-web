@@ -1,9 +1,12 @@
 "use client"
 
-import { forwardRef, useCallback, useEffect, useRef, useState } from "react"
-import { Camera } from "react-camera-pro"
-import type { CameraType } from "react-camera-pro"
-
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
 import {
   CameraOff,
   Camera as CameraIcon,
@@ -16,13 +19,14 @@ import { cn } from "@/lib/utils"
 
 type Props = {
   active: boolean
+  autoRequest?: boolean
+  onFailure?: (message: string) => void
   className?: string
   children?: React.ReactNode
   onVideoReady?: (video: HTMLVideoElement | null) => void
 }
 
 type PermissionStatus =
-  | "idle"
   | "checking"
   | "prompt"
   | "granted"
@@ -31,143 +35,22 @@ type PermissionStatus =
   | "unsupported"
   | "error"
 
-export const CameraFrame = forwardRef<CameraType, Props>(function CameraFrame(
-  { active, className, children, onVideoReady },
-  ref
-) {
-  const fallbackRef = useRef<CameraType>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const cameraRef = (ref as React.RefObject<CameraType> | null) ?? fallbackRef
-  const [ready, setReady] = useState(false)
-  const [status, setStatus] = useState<PermissionStatus>("idle")
-  const [errorMessage, setErrorMessage] = useState<string>("")
-
-  const probePermission = useCallback(async () => {
-    setReady(false)
-    setErrorMessage("")
-    if (
-      typeof navigator === "undefined" ||
-      !navigator.mediaDevices?.getUserMedia
-    ) {
-      setStatus("unsupported")
-      setErrorMessage(
-        "此瀏覽器不支援相機 API，請改用最新版的 Chrome/Safari/Firefox。"
-      )
-      return
-    }
-    if (
-      typeof navigator.permissions !== "undefined" &&
-      navigator.permissions.query
-    ) {
-      try {
-        const result = await navigator.permissions.query({
-          name: "camera" as PermissionName,
-        })
-        if (result.state === "granted") setStatus("granted")
-        else if (result.state === "denied") setStatus("denied")
-        else setStatus("prompt")
-        return
-      } catch {
-        // Permissions API may not support "camera" in some browsers — fall
-        // through to manual prompt.
-      }
-    }
-    setStatus("prompt")
-  }, [])
-
+export function CameraFrame({ active, className, children, ...props }: Props) {
+  const inactive = useEffectEvent(() => props.onVideoReady?.(null))
   useEffect(() => {
-    if (!active) {
-      onVideoReady?.(null)
-      return
-    }
-    let cancelled = false
-    queueMicrotask(() => {
-      if (cancelled) return
-      probePermission()
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [active, onVideoReady, probePermission])
-
-  const handleVideoReady = useCallback(() => {
-    setReady(true)
-    requestAnimationFrame(() => {
-      onVideoReady?.(containerRef.current?.querySelector("video") ?? null)
-    })
-  }, [onVideoReady])
-
-  async function requestPermission() {
-    if (
-      typeof navigator === "undefined" ||
-      !navigator.mediaDevices?.getUserMedia
-    ) {
-      setStatus("unsupported")
-      setErrorMessage(
-        "此瀏覽器不支援相機 API，請改用最新版的 Chrome/Safari/Firefox。"
-      )
-      return
-    }
-    setStatus("checking")
-    setErrorMessage("")
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user" },
-        audio: false,
-      })
-      stream.getTracks().forEach((t) => t.stop())
-      setStatus("granted")
-    } catch (err) {
-      const e = err as DOMException
-      if (e.name === "NotAllowedError" || e.name === "PermissionDeniedError") {
-        setStatus("denied")
-        setErrorMessage(
-          "瀏覽器已拒絕相機存取。請點選網址列旁的鎖頭圖示\n將相機權限改為「允許」後重試。"
-        )
-      } else if (
-        e.name === "NotFoundError" ||
-        e.name === "DevicesNotFoundError"
-      ) {
-        setStatus("no-device")
-        setErrorMessage("找不到可用的相機裝置，請確認硬體已連接。")
-      } else if (
-        e.name === "NotReadableError" ||
-        e.name === "TrackStartError"
-      ) {
-        setStatus("error")
-        setErrorMessage("相機被其他應用程式占用，請關閉後再試。")
-      } else {
-        setStatus("error")
-        setErrorMessage(e.message || "啟用相機時發生未知錯誤，請重試。")
-      }
-    }
-  }
+    if (!active) inactive()
+  }, [active])
 
   return (
     <div
-      ref={containerRef}
       className={cn(
         "relative aspect-3/4 w-full overflow-hidden rounded-3xl bg-black md:aspect-video",
         className
       )}
     >
-      {active && status === "granted" ? (
-        <Camera
-          ref={cameraRef}
-          aspectRatio="cover"
-          facingMode="user"
-          videoReadyCallback={handleVideoReady}
-          errorMessages={{
-            noCameraAccessible:
-              "找不到可用的相機裝置，請連接相機或更換瀏覽器。",
-            permissionDenied: "相機權限被拒絕，請點擊下方按鈕重新授權。",
-            switchCamera: "目前裝置只有一個相機，無法切換。",
-            canvas: "瀏覽器不支援 Canvas。",
-          }}
-        />
-      ) : null}
-
-      {!active ? (
+      {active ? (
+        <CameraStream {...props} />
+      ) : (
         <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-zinc-900 via-zinc-800 to-zinc-900 text-zinc-300">
           <div className="flex flex-col items-center gap-3 px-6 text-center">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10">
@@ -175,31 +58,161 @@ export const CameraFrame = forwardRef<CameraType, Props>(function CameraFrame(
             </span>
             <p className="text-sm font-medium">相機尚未啟動</p>
             <p className="max-w-xs text-xs text-zinc-400">
-              點擊下方「開始訓練」啟動相機，AI
-              教練會即時偵測你的姿勢並計算動作次數。
+              啟用攝影機後，請先調整位置，讓全身清楚入鏡。
             </p>
           </div>
         </div>
-      ) : null}
-
-      {active && status !== "granted" ? (
-        <PermissionPrompt
-          status={status}
-          message={errorMessage}
-          onAllow={requestPermission}
-        />
-      ) : null}
-
-      {active && status === "granted" && !ready ? (
-        <div className="absolute inset-0 grid place-items-center bg-black/40 text-xs text-white/80">
-          相機啟動中…
-        </div>
-      ) : null}
-
+      )}
       {children}
     </div>
   )
-})
+}
+
+function CameraStream({
+  autoRequest,
+  onVideoReady,
+  onFailure,
+}: Omit<Props, "active">) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [attempt, setAttempt] = useState(0)
+  const [status, setStatus] = useState<PermissionStatus>("checking")
+  const [message, setMessage] = useState("")
+  const reportVideo = useEffectEvent((video: HTMLVideoElement | null) =>
+    onVideoReady?.(video)
+  )
+  const reportFailure = useEffectEvent((reason: string) => onFailure?.(reason))
+
+  useLayoutEffect(() => {
+    const video = videoRef.current!
+    let disposed = false
+    let stream: MediaStream | undefined
+
+    function release() {
+      if (disposed) return
+      disposed = true
+      video.removeEventListener("error", interrupted)
+      video.removeEventListener("pause", interrupted)
+      video.removeEventListener("ended", interrupted)
+      stream?.getTracks().forEach((track) => {
+        track.removeEventListener("ended", interrupted)
+        track.stop()
+      })
+      video.srcObject = null
+      reportVideo(null)
+    }
+
+    function fail(reason: string, kind: PermissionStatus = "error") {
+      if (disposed) return
+      release()
+      setMessage(reason)
+      setStatus(kind)
+      reportFailure(reason)
+    }
+
+    function interrupted() {
+      fail("攝影機已中斷，請重新啟用攝影機。")
+    }
+
+    async function start() {
+      if (disposed) return
+      if (!navigator.mediaDevices?.getUserMedia) {
+        fail(
+          "此瀏覽器不支援相機 API，請改用最新版的 Chrome/Safari/Firefox。",
+          "unsupported"
+        )
+        return
+      }
+
+      // PK keeps its existing prompt unless permission was already granted.
+      if (!autoRequest && !attempt) {
+        let permission: PermissionState | undefined
+        try {
+          const result = await navigator.permissions?.query?.({
+            name: "camera" as PermissionName,
+          })
+          permission = result?.state
+        } catch {
+          // Some browsers expose permissions.query but reject the camera name.
+        }
+        if (disposed) return
+        if (permission !== "granted") {
+          setStatus(permission === "denied" ? "denied" : "prompt")
+          return
+        }
+      }
+
+      try {
+        const acquired = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" },
+          audio: false,
+        })
+        if (disposed) {
+          acquired.getTracks().forEach((track) => track.stop())
+          return
+        }
+        stream = acquired
+        const track = stream.getVideoTracks()[0]
+        if (!track || track.readyState !== "live") return interrupted()
+        track.addEventListener("ended", interrupted)
+        video.addEventListener("error", interrupted)
+        video.addEventListener("ended", interrupted)
+        video.srcObject = stream
+        await video.play()
+        if (disposed) return
+        if (video.paused || track.readyState !== "live") return interrupted()
+        video.addEventListener("pause", interrupted)
+        setStatus("granted")
+        reportVideo(video)
+      } catch (error) {
+        const name =
+          error instanceof Error || error instanceof DOMException
+            ? error.name
+            : ""
+        if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+          fail(
+            "瀏覽器已拒絕相機存取。請將相機權限改為「允許」後重試。",
+            "denied"
+          )
+        } else if (
+          name === "NotFoundError" ||
+          name === "DevicesNotFoundError"
+        ) {
+          fail("找不到可用的相機裝置，請確認硬體已連接。", "no-device")
+        } else if (name === "NotReadableError" || name === "TrackStartError") {
+          fail("相機被其他應用程式占用，請關閉後再試。")
+        } else {
+          fail("無法啟動相機預覽，請重試。")
+        }
+      }
+    }
+
+    queueMicrotask(start)
+    return release
+  }, [autoRequest, attempt])
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        muted
+        playsInline
+        autoPlay
+        className="h-full w-full -scale-x-100 object-cover"
+      />
+      {status !== "granted" && (
+        <PermissionPrompt
+          status={status}
+          message={message}
+          onAllow={() => {
+            setStatus("checking")
+            setMessage("")
+            setAttempt((value) => value + 1)
+          }}
+        />
+      )}
+    </>
+  )
+}
 
 type PromptProps = {
   status: PermissionStatus
@@ -216,7 +229,10 @@ function PermissionPrompt({ status, message, onAllow }: PromptProps) {
   let title = "需要相機權限"
   let description =
     "點擊下方按鈕，瀏覽器會跳出相機授權視窗，授權後即可開始即時動作分析。"
-  if (status === "denied") {
+  if (checking) {
+    title = "正在啟用攝影機"
+    description = "若瀏覽器詢問權限，請允許使用相機。"
+  } else if (status === "denied") {
     title = "相機權限被拒絕"
     description =
       message ||

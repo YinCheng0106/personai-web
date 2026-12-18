@@ -1,4 +1,4 @@
-import { forwardRef, type ReactNode } from "react"
+import { type ReactNode } from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
@@ -24,6 +24,9 @@ const pose = {
 }
 
 vi.mock("@/hooks/use-pose-analysis", () => ({
+  get EMPTY_POSE() {
+    return pose
+  },
   usePoseAnalysis: () => ({
     pose,
     status: "idle",
@@ -58,16 +61,6 @@ vi.mock("@/components/layout/page-container", () => ({
     </main>
   ),
 }))
-vi.mock("@/components/fitness/camera-frame", () => ({
-  CameraFrame: forwardRef(function MockCameraFrame({
-    children,
-  }: {
-    children?: ReactNode
-  }) {
-    return <div>{children}</div>
-  }),
-}))
-
 import AnalyzePage from "@/app/analyze/page"
 import GamePKPage from "@/app/pk/page"
 
@@ -75,7 +68,8 @@ describe("training without body weight", () => {
   it("keeps Analyze available and shows calories as unavailable", () => {
     render(<AnalyzePage />)
 
-    expect(screen.getByRole("button", { name: "開始訓練" })).toBeEnabled()
+    expect(screen.getByRole("button", { name: "啟用攝影機" })).toBeEnabled()
+    expect(screen.getByRole("button", { name: "開始訓練" })).toBeDisabled()
     expect(screen.queryByLabelText("體重（kg）")).not.toBeInTheDocument()
     expect(screen.getAllByText("未估算").length).toBeGreaterThan(0)
   })

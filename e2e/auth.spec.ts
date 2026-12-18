@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test"
+import { usePoseAssets } from "./pose-assets"
 
 test("register, access protected content, and sign out", async ({ page }) => {
   const email = `e2e-${Date.now()}@personai.test`
@@ -122,18 +123,56 @@ test("register, access protected content, and sign out", async ({ page }) => {
   ).toBeVisible()
   await expect(page.getByText("未提供")).toBeVisible()
 
+  await usePoseAssets(page)
+  const messages: string[] = []
+  await page.routeWebSocket("ws://localhost:8000/ws/analyze/**", (socket) => {
+    socket.onMessage((data) => {
+      const message = JSON.parse(data.toString())
+      messages.push(message.action ?? message.kind)
+      if (message.action === "reset")
+        socket.send(JSON.stringify({ action: "reset", status: "ok" }))
+    })
+  })
   await page.goto("/analyze")
-  // This exercises persistence, not MediaPipe or a live Analyze backend.
-  await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort())
-  await page.route("https://storage.googleapis.com/**", (route) =>
-    route.abort()
-  )
-  await page.routeWebSocket("ws://localhost:8000/ws/analyze/**", () => {})
-  await page.clock.install()
-  await page.getByRole("button", { name: "開始訓練" }).click()
-  await page.clock.fastForward(2000)
+  const start = page.getByRole("button", { name: "開始訓練" })
+  await expect(start).toBeDisabled()
+  await expect(page.locator("video")).toHaveCount(0)
+  await page.getByRole("button", { name: "啟用攝影機" }).click()
+  await expect(start).toBeEnabled({ timeout: 15000 })
+  const getTrack = () =>
+    page
+      .locator("video")
+      .evaluateHandle(
+        (video) =>
+          (
+            (video as HTMLVideoElement).srcObject as MediaStream
+          ).getVideoTracks()[0]
+      )
+  const track = await getTrack()
+  expect(await track.evaluate((t) => t.readyState)).toBe("live")
+  await start.click()
+  await page.getByRole("button", { name: "取消倒數" }).click()
+  expect(messages).toEqual([])
+  expect(workouts).toHaveLength(0)
+  await start.click()
+  await expect(page.getByText("即時分析中")).toBeVisible({ timeout: 8000 })
+  await expect.poll(() => messages.length).toBeGreaterThan(1)
+  expect(messages[0]).toBe("reset")
+  await expect(page.getByText(/^0:0[1-9]$/)).toBeVisible()
   await page.getByRole("button", { name: "停止並儲存" }).click()
   await expect(page.getByText("本次訓練已儲存。")).toBeVisible()
+  expect(workouts).toHaveLength(1)
+  expect(await track.evaluate((t) => t.readyState)).toBe("ended")
+  await expect(start).toBeDisabled()
+
+  await page.getByRole("button", { name: "啟用攝影機" }).click()
+  await expect(start).toBeEnabled({ timeout: 15000 })
+  const replacement = await getTrack()
+  expect(await replacement.evaluate((t) => t.readyState)).toBe("live")
+  await page.getByRole("button", { name: "取消準備" }).click()
+  await expect(page.locator("video")).toHaveCount(0)
+  expect(await replacement.evaluate((t) => t.readyState)).toBe("ended")
+  expect(workouts).toHaveLength(1)
 
   await page.goto("/history")
   await expect(page.getByText("累積場次")).toBeVisible()

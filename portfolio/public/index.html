@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The PersonAI Experience｜AI 智慧健身教練系統</title>
+  <meta name="description" content="了解 PersonAI 如何分析深蹲與伏地挺身、呈現訓練紀錄及支援 60 秒雙人對戰。線上展示已永久關閉。靜宜大學資訊工程學系畢業專題。">
+  <link rel="icon" href="/assets/logo.png">
+  <link rel="preload" href="/assets/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">跳到主要內容</a>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m3 3 4 1 13 13-3 3L4 7zM14 20l6-6m-2 4 4 4M14 7l3-3 4-1-1 4-3 3M10 15l-6 6m0-7 6 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="brand"><img src="/assets/logo.png" width="33" height="40" alt="">PersonAI</a>
+  <nav aria-label="網站章節">
+   <a href="#understand">動作分析</a><a href="#improve">訓練紀錄</a><a href="#challenge">1v1 對戰</a><a href="#about">關於專題</a>
+  </nav>
+  <div class="utilities">
+   <button id="theme" class="round" hidden aria-label="切換外觀">
+    <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg>
+    <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+   </button>
+   <a class="status" href="#demo"><span data-status>展示已結束</span><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="content">
+ <section class="cover">
+  <div class="wrap feature">
+   <div class="intro">
+    <p class="kicker"><svg viewBox="0 0 36 20" aria-hidden="true"><path d="M0 10h9l4-7 6 14 5-10 3 3h9"/></svg> AI 智慧健身教練系統</p>
+    <h1 lang="en">The Person<span>AI</span><br>Experience<span>.</span></h1>
+    <p class="motto">以 Person 為本，以 AI 為輔，<br>打造專屬於你的 PersonAI Experience。</p>
+    <p class="lead">回顧 PersonAI 如何即時分析動作、記錄訓練，<br>以及讓兩位玩家展開 60 秒的健身對決。</p>
+    <div class="actions">
+     <a class="primary" href="#understand">探索動作分析 <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+     <a class="secondary" href="#challenge"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg>1v1 即時對戰</a>
+    </div>
+   </div>
+   <figure class="athlete">
+    <img src="/assets/squat.svg" fetchpriority="high" width="630" height="580" alt="深蹲側面線網示意，雙臂向前，肩、髖、膝和腳踝之間以線段相連。">
+    <svg class="overlay" aria-hidden="true" viewBox="0 0 630 580">
+     <defs>
+      <g id="joint"><circle r="15" fill="#0087ff" fill-opacity=".24" stroke="white" stroke-opacity=".72"/><circle r="8" fill="white"/><circle r="4.2" fill="#0077ef"/></g>
+     </defs>
+     <g class="guides">
+      <path d="M55 61h28M69 47v28M540 489h28m-14-14v28M71 442h22M82 431v22M486 65h20m-10-10v20"/>
+      <path stroke-dasharray="3 6" d="M278 341h288M351 156v396M453 339V126M95 552h402"/>
+      <path d="M485 126Q604 230 566 405M139 391Q114 321 140 250" stroke-dasharray="2 5"/>
+     </g>
+     <g stroke="#fff" fill="none" stroke-width="2.4">
+      <path d="M118 166 222 162 351 156 453 339 278 341 350 510"/>
+      <path d="M331 340A53 53 0 0 1 299 390L278 341Z" fill="white" fill-opacity=".22"/>
+      <path d="M429 297A48 48 0 0 0 405 340" stroke-dasharray="3 3"/>
+     </g>
+     <g class="callout">
+      <path d="M351 156 431 76H554M453 339 535 276H616M278 341 175 398H53"/>
+      <circle cx="554" cy="76" r="2"/><circle cx="616" cy="276" r="2"/><circle cx="53" cy="398" r="2"/>
+     </g>
+     <g class="notes">
+      <text x="444" y="64">肩關節</text><text x="540" y="264">髖關節</text><text x="57" y="385">膝關節</text>
+     </g>
+     <use href="#joint" x="118" y="166"/><use href="#joint" x="222" y="162"/><use href="#joint" x="351" y="156"/>
+     <use href="#joint" x="453" y="339"/><use href="#joint" x="278" y="341"/><use href="#joint" x="350" y="510"/>
+    </svg>
+    <figcaption><span>動作示意</span> 深蹲・底部</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section id="understand" class="wrap chapter">
+  <div class="label"><span>01</span> Understand</div>
+  <div class="split">
+   <h2>深蹲到哪一刻，<br>才算完成一下？</h2>
+   <p>蹲到最低點，計數器還在等。PersonAI 會一起看左右膝的角度和髖部下降的幅度。蹲得夠深，再站回原位，符合條件才算一下。</p>
+  </div>
+  <figure class="study">
+   <figcaption><b>深蹲動作分解</b><span>教學示意 · 不啟用相機或執行分析引擎</span></figcaption>
+   <ol id="stages">
+<li><button type="button" disabled>
+ <svg viewBox="-12 0 130 196" aria-hidden="true">
+  <path class="ground" d="M14 185h84"/>
+  <path class="far" d="M45,30 35,57 62,47 61,91 61,135 59,177 40,177 M62,47 62,23" transform="translate(12 -3)"/>
+  <path d="M45,30 35,57 62,47 61,91 61,135 59,177 40,177 M62,47 62,23"/><circle cx="62" cy="23" r="14" class="head"/>
+  <circle cx="62" cy="47" r="4.6"/><circle cx="61" cy="91" r="4.6"/><circle cx="61" cy="135" r="4.6"/><circle cx="35" cy="57" r="4.6"/><circle cx="45" cy="30" r="4.6"/><circle cx="59" cy="177" r="4.6"/>
+ </svg>
+ <span>01</span> 準備</button><p>站穩，確認髖、膝、踝都看得見。</p></li>
+<li><button type="button" disabled>
+ <svg viewBox="-12 0 130 196" aria-hidden="true">
+  <path class="ground" d="M14 185h84"/>
+  <path class="far" d="M5,61 29,61 58,58 76,98 48,139 59,177 40,177 M58,58 50,39" transform="translate(12 -3)"/>
+  <path d="M5,61 29,61 58,58 76,98 48,139 59,177 40,177 M58,58 50,39"/><circle cx="50" cy="39" r="14" class="head"/>
+  <circle cx="58" cy="58" r="4.6"/><circle cx="76" cy="98" r="4.6"/><circle cx="48" cy="139" r="4.6"/><circle cx="29" cy="61" r="4.6"/><circle cx="5" cy="61" r="4.6"/><circle cx="59" cy="177" r="4.6"/>
+ </svg>
+ <span>02</span> 下降</button><p>膝蓋彎曲，髖部開始下降。</p></li>
+<li><button type="button" disabled>
+ <svg viewBox="-12 0 130 196" aria-hidden="true">
+  <path class="ground" d="M14 185h84"/>
+  <path class="far" d="M3,81 29,81 55,81 83,119 40,119 59,177 40,177 M55,81 42,63" transform="translate(12 -3)"/>
+  <path d="M3,81 29,81 55,81 83,119 40,119 59,177 40,177 M55,81 42,63"/><circle cx="42" cy="63" r="14" class="head"/>
+  <circle cx="55" cy="81" r="4.6"/><circle cx="83" cy="119" r="4.6"/><circle cx="40" cy="119" r="4.6"/><circle cx="29" cy="81" r="4.6"/><circle cx="3" cy="81" r="4.6"/><circle cx="59" cy="177" r="4.6"/>
+ </svg>
+ <span>03</span> 底部</button><p>到達底部，還要再站起來。</p></li>
+<li><button type="button" disabled>
+ <svg viewBox="-12 0 130 196" aria-hidden="true">
+  <path class="ground" d="M14 185h84"/>
+  <path class="far" d="M5,61 29,61 58,58 76,98 48,139 59,177 40,177 M58,58 50,39" transform="translate(12 -3)"/>
+  <path d="M5,61 29,61 58,58 76,98 48,139 59,177 40,177 M58,58 50,39"/><circle cx="50" cy="39" r="14" class="head"/>
+  <circle cx="58" cy="58" r="4.6"/><circle cx="76" cy="98" r="4.6"/><circle cx="48" cy="139" r="4.6"/><circle cx="29" cy="61" r="4.6"/><circle cx="5" cy="61" r="4.6"/><circle cx="59" cy="177" r="4.6"/>
+ </svg>
+ <span>04</span> 上升</button><p>膝蓋逐漸伸直，等待站穩。</p></li>
+<li><button type="button" disabled>
+ <svg viewBox="-12 0 130 196" aria-hidden="true">
+  <path class="ground" d="M14 185h84"/>
+  <path class="far" d="M45,30 35,57 62,47 61,91 61,135 59,177 40,177 M62,47 62,23" transform="translate(12 -3)"/>
+  <path d="M45,30 35,57 62,47 61,91 61,135 59,177 40,177 M62,47 62,23"/><circle cx="62" cy="23" r="14" class="head"/>
+  <circle cx="62" cy="47" r="4.6"/><circle cx="61" cy="91" r="4.6"/><circle cx="61" cy="135" r="4.6"/><circle cx="35" cy="57" r="4.6"/><circle cx="45" cy="30" r="4.6"/><circle cx="59" cy="177" r="4.6"/>
+ </svg>
+ <span>05</span> 完成</button><p>回到站姿，符合條件就加一下。</p></li>
+   </ol>
+   <div id="readout" hidden aria-live="polite"></div>
+  </figure>
+  <details>
+   <summary>從 33 個人體關鍵點到一次計數，系統怎麼判斷？</summary>
+   <p>MediaPipe Pose 在瀏覽器中估算 33 個人體關鍵點。伺服器先檢查動作需要的關節是否清楚，再用 One-Euro Filter 減少座標抖動，從二維座標計算角度。</p>
+   <p>有限狀態機（FSM）會記住上一個階段。以深蹲為例，底部與站立的膝角門檻分別是 100° 和 160°，還要搭配髖部位移與站姿確認。這些數字是程式參數，每個人的活動範圍可能不同。伏地挺身則觀察肩、肘、腕和身體排列。</p>
+  </details>
+  <details>
+   <summary>如果動作做到一半，膝蓋離開畫面呢？</summary>
+   <p>必要關節看不清楚時，系統會暫停判定並保留已完成的次數。持續失去追蹤時會放棄未完成的動作，重新入鏡後再確認姿勢。訓練時也會依動作提供提示，例如深蹲時膝蓋內扣，或伏地挺身時臀部過高。</p>
+  </details>
+ </section>
+ <section id="improve" class="progress">
+  <div class="wrap chapter spread">
+   <div>
+    <div class="label"><span>02</span> Improve</div>
+    <h2>今天多做一下，<br>十二週後回頭看。</h2>
+    <p>第一週，或許只練了兩天。幾週後，藍色的格子慢慢連起來。熱力圖裡一格就是一天，顏色越深，當天完成的次數越多。</p>
+    <p>結束訓練後，從歷史紀錄回看項目、次數與時間。想了解身體變化，也能手動填寫基本資料和量測報告。沒填體重一樣能練，熱量會留白或顯示未估算。</p>
+   </div>
+   <figure class="product">
+    <a href="/assets/history.png" aria-label="放大訓練紀錄截圖"><img loading="lazy" src="/assets/history.png" width="1920" height="1154" alt="訓練紀錄實際介面，顯示十二週訓練熱力圖、深蹲及伏地挺身分項統計。"></a>
+    <figcaption>訓練紀錄 · 實際介面，合成展示資料<a href="/assets/history.png">放大 <svg class="icon"><use href="#up"/></svg></a></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section id="challenge" class="match">
+  <div class="wrap chapter">
+   <div class="label"><span>03</span> Challenge</div>
+   <div class="duel">
+    <div>
+     <h2><em>1v1</em><br>雙人動作對戰。</h2>
+     <p>展示時，兩位玩家各用一台裝置登入，選擇深蹲或伏地挺身，再用房號加入同一場對戰。每台相機只需要看一個人。</p>
+    </div>
+    <figure class="product">
+     <a href="/assets/pk.png" aria-label="放大動作對戰截圖"><img src="/assets/pk.png" width="768" height="467" alt="1v1 動作對戰實際介面，可以選擇動作、建立房間或輸入房號加入。" loading="lazy"></a>
+     <figcaption>對戰大廳 · 實際介面，尚未加入房間<a href="/assets/pk.png">放大 <svg class="icon"><use href="#up"/></svg></a></figcaption>
+    </figure>
+   </div>
+   <div class="clock">
+    <div><b>10<small>秒</small></b><p><strong>準備倒數</strong>雙方按下準備，退到鏡頭看得見全身的位置。</p></div>
+    <div><b>60<small>秒</small></b><p><strong>即時計次</strong>看著彼此的次數追趕。時間到，比次數定勝負，也可能平手。</p></div>
+   </div>
+   <details><summary>雙方如何同步？斷線可以續賽嗎？</summary><p>伺服器統一計時，透過 WebSocket 同步比賽狀態與次數。各裝置回報計次，伺服器檢查時間與分數遞增順序。這是朋友間的趣味競賽，比賽中途斷線會取消該場，需重新開局。</p></details>
+  </div>
+ </section>
+ <section class="wrap chapter privacy" id="about">
+  <div class="label">Privacy &amp; Research</div>
+  <div class="split">
+   <h2>相機看到的畫面，<br>會傳到哪裡？</h2>
+   <div><p>原始影像留在瀏覽器。開始訓練後，瀏覽器會透過已驗證身分的 WebSocket 傳送關鍵點座標、可見度、影格編號與時間，或告知系統沒有偵測到姿勢。</p>
+    <p>伺服器負責分析動作、回傳提示。儲存的訓練摘要與自行填寫的身體資料會連結到個人帳號。這個介紹頁不會開啟相機。</p></div>
+  </div>
+  <details open><summary>研究背景與限制</summary>
+   <p>在家練習時，很難一邊做動作、一邊觀察自己的姿勢。我們想知道，一般相機能不能在運動當下提供有用的提示，也讓人看見長期累積的成果。</p>
+   <p>目前每個畫面只追蹤一人。拍攝角度、遮擋及光線都可能影響計次。專題以功能測試為主，真人標註資料仍不足以推估辨識準確率，也尚未驗證能否降低受傷風險或提升運動意願。</p>
+  </details>
+ </section>
+ <section id="demo">
+  <div class="wrap chapter split">
+   <div><div class="label">Project archive</div><h2>展覽已結束。</h2><p>PersonAI 已完成畢業專題。這裡保留了我們的動作圖解、操作畫面與研究紀錄。</p></div>
+   <div class="access">
+    <h3 data-status>線上展示已永久關閉</h3>
+    <p id="message">登入、即時分析與雙人對戰服務已停止。你仍可在這個頁面逐步查看深蹲動作，無須帳號或相機。</p>
+    <div class="actions">
+     <a class="primary" href="#understand">回看動作圖解 <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img width="33" height="40" src="/assets/logo.png" alt="">PersonAI</a><p>靜宜大學資訊工程學系<span>115 學年度畢業專題</span></p><a href="#top">回頂端 ↑</a></footer>
+</body>
+</html>

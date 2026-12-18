@@ -1,0 +1,276 @@
+{
+  "phase": "2C-2",
+  "date_asia_taipei": "2026-11-05",
+  "decision": "PARTIAL",
+  "implementation_commit": "3621fb4628d53d83231033c58a78d2db35e40312",
+  "source_repositories": {
+    "web": "/Users/yincheng/development/personai-web",
+    "api": "/Users/yincheng/development/personai-api"
+  },
+  "sources": {
+    "web": "edd1197302983bab8f194047c834a595cb79b06b",
+    "api": "3e88c665a045aafd37036e5cccdce7230bc056e6"
+  },
+  "profile": "demo-local",
+  "root": "/Users/yincheng/.local/share/personai-runtime/demo-local",
+  "review": {
+    "schema_version": 1,
+    "phase": "2C-2",
+    "profile": "demo-local",
+    "review_scope": "Agent-reviewed local consistency under user authorization; unsigned; no runtime authorization",
+    "candidate_sha256": "af1cecb151764106b10bb40867ffd49ef0477485c861ff8a3dfca852fd80bc4a",
+    "approval_sha256": "eb2bd49a1db12644f4e775aa1fad06ea6416ef34128b57c895d5ca00fbb02ca5",
+    "web_source": "edd1197302983bab8f194047c834a595cb79b06b",
+    "api_source": "3e88c665a045aafd37036e5cccdce7230bc056e6",
+    "api_lock_sha256": "b81317d20ee31eaa50a8c8b555028ef0493dd25cd38d769855ff8ebdf88e44ea",
+    "api_requirements_sha256": "1a2f450ace7627fc3280dafdfb39ce01857603bfae1e68551f095d69a3b96225",
+    "migration_manifest_sha256": "b9c718b1834324825c1e543c8fc0ed3400303fdecad7431f5b56fd079007a17a",
+    "migration_bundle_digest": "dea9c5813d9980e71af9d0c3ca470034f337c4f340a47667bcf77319a0fb99f5",
+    "web_assembly_digest": "1814d06d46069cf14a6ca2af426a5231b0a895370a49a71b146606003b02d3c3",
+    "web_manifest_file_sha256": "c18917645eb371d3fe93a3baf014a27bf7940931573643fa493abd0c029491e9",
+    "trust": "Retain this review in Git independently of assemblies. Web verification reconstructs expected files from original v4/Git/dependency evidence, not these generated digests. API hashes authorize the reviewed dependency selection only; missing wheels remain BLOCKED. Cached upstream claims are not authenticated attestations."
+  },
+  "web": {
+    "gate": "PASS (offline assembly only)",
+    "assembly": "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c",
+    "manifest": "/Users/yincheng/.local/share/personai-runtime/demo-local/manifests/phase2c2-20261105-c.web.json",
+    "manifest_sha256": "c18917645eb371d3fe93a3baf014a27bf7940931573643fa493abd0c029491e9",
+    "assembly_digest": "1814d06d46069cf14a6ca2af426a5231b0a895370a49a71b146606003b02d3c3",
+    "assembly_id": "web-demo-local-1814d06d46069cf14a6ca2af",
+    "inventory_digest": "943fc549952d2d3de1e3ae26584e3ce1409615a10edf8a9b8a90745fb44a1cd2",
+    "file_count": 58024,
+    "dependency_entries": 57798,
+    "regular_dependency_payloads": 57741,
+    "materialized_aliases": 57,
+    "fresh_install_actual_links": 8,
+    "fresh_install_absent_aliases": 49,
+    "install_packages": 888,
+    "nft_traces": 13,
+    "nft_references": 733,
+    "supplementary_sources": {
+      "bun.lock": "dde8024ee2439b03d9e408cd4de084bcffdc7b2c1bd8f5adbc9af36d16e2fa22",
+      "next.config.mjs": "03e661d0b491c04f6dcfb5b5a310124a063df6db77b7644c53690420a44b9441",
+      "package.json": "8c5fd695586e1256a537892784fab023c141dca23fdb5b33aa8e592a004a3016",
+      "public/fonts/geist/Geist-Variable.woff2": "2ffebe993e969069a9789d15164b7715d42491b5835516c5e3b935d5f81b05f1",
+      "public/fonts/geist/GeistMono-Variable.woff2": "afaacc4c5fbba89d2ebf7a02dc4070208540874592a5504d57175782fe893101",
+      "public/fonts/geist/LICENSE.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+      "public/fonts/geist/OFL.txt": "c683bfbcc7e087f5d37a54ef628f10387c451a83ddc459b151403a164ac46c90",
+      "public/fonts/geist/manifest.json": "ee59dab34c9e3673c022e2aabe944744cccbee0efe39b717b2e69fb3d9f8cc2e",
+      "public/logo.png": "a95be3d4cb2fa90c0c72218b84e47105765ac96fec4e2c3c22ee0dbcf56b55a4",
+      "scripts/verify_local_fonts.mjs": "49cd7e2e51f2dd86fc981a790435ca55ac61fc2eb9e5e0b75cdfecdaa5bec580",
+      "src/lib/auth.ts": "bea6ded24019b9850ca7c916b24a3ce091b1014c1b3cdd0e8ad7f7af111dc3a9"
+    },
+    "target": {
+      "arch": "arm64",
+      "bun": "1.4.4",
+      "bun_executable_sha256": "0a2237cdcfa0d16ef501d9acca9f0026309ef348bea7393a64e8d1e3609565cc",
+      "config": "stock .next",
+      "next": "16.1.7",
+      "node": "v26.12.1",
+      "node_executable_sha256": "7296c3dda88793e08d1089d839a782178c4bba6bb22f5c40ab2a75263fb071bd",
+      "os": "darwin",
+      "sharp": "0.34.5",
+      "sharp_png": true,
+      "swc": "16.1.7",
+      "swc_target": "aarch64-apple-darwin",
+      "vips": "8.17.3"
+    },
+    "launch_contract": {
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "node_modules/next/dist/bin/next",
+        "start",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "3100"
+      ],
+      "cwd": "assembly root",
+      "design": "stock Next.js production server",
+      "dist_dir": ".next",
+      "e2e": "NOT VERIFIED",
+      "environment": "separately approved runtime configuration required; no dotenv",
+      "executed": false,
+      "node": "v26.12.1",
+      "runtime": "NOT VERIFIED"
+    }
+  },
+  "api": {
+    "gate": "BLOCKED",
+    "lock_gate": "PASS (static reviewed dependency selection)",
+    "root": "/Users/yincheng/.local/share/personai-runtime/demo-local/api/phase2c2-20261105-b",
+    "lock_sha256": "b81317d20ee31eaa50a8c8b555028ef0493dd25cd38d769855ff8ebdf88e44ea",
+    "requirements_sha256": "1a2f450ace7627fc3280dafdfb39ce01857603bfae1e68551f095d69a3b96225",
+    "packages": 56,
+    "relationships": 94,
+    "wheelhouse_available": 11,
+    "wheelhouse_missing": 45,
+    "missing_distributions_reference": "/Users/yincheng/.local/share/personai-runtime/demo-local/api/phase2c2-20261105-b/wheelhouse-status.json",
+    "metadata_unproven": [],
+    "python": {
+      "executable": "/opt/homebrew/Cellar/python@3.12/3.12.13_4/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "executable_sha256": "2956d46359a7e0f017fe3577d965902aa94e4af7be77d95c077e423e4711af4a",
+      "machine": "arm64",
+      "platform": "macosx-26.0-arm64",
+      "soabi": "cpython-312-darwin",
+      "system": "Darwin",
+      "version": "3.12.13"
+    },
+    "supported_tag_count": 1284,
+    "venv": "NOT CREATED",
+    "pip_check": "NOT RUN",
+    "native_imports": "NOT RUN",
+    "downloads": "NONE",
+    "sdists": "NONE"
+  },
+  "migration": {
+    "gate": "PASS (static input bundle only)",
+    "manifest": "/Users/yincheng/.local/share/personai-runtime/demo-local/api/phase2c2-20261105-b/migration-manifest.json",
+    "bundle_digest": "dea9c5813d9980e71af9d0c3ca470034f337c4f340a47667bcf77319a0fb99f5",
+    "head": "0004",
+    "source_files": 12,
+    "execution": "NOT RUN"
+  },
+  "revalidation": {
+    "api": {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "scripts/demo_api_runtime_lock.py",
+        "--verify",
+        "--wheel",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm/personai_api-0.0.1-py3-none-any.whl",
+        "--destination",
+        "/Users/yincheng/.local/share/personai-runtime/demo-local/api/phase2c2-20261105-b",
+        "--api-repo",
+        "/Users/yincheng/development/personai-api",
+        "--api-source-manifest",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm/api.source.json"
+      ],
+      "exit_code": 2,
+      "stderr": "",
+      "stdout": "BLOCKED (incomplete offline wheelhouse)\nMIGRATION INPUTS PASS (static only)\nRUNTIME NOT VERIFIED\n"
+    },
+    "v3": {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "scripts/demo_release_admission.py",
+        "--candidate",
+        "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp/final-release-candidate.v3.json",
+        "--approval",
+        "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp/final-release-approval.v3.json",
+        "--web-evidence-root",
+        "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp",
+        "--api-evidence-root",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm",
+        "--web-repo",
+        "/Users/yincheng/development/personai-web",
+        "--api-repo",
+        "/Users/yincheng/development/personai-api"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "SOURCE PROVENANCE PASS (local observations)\nCOMBINED ADMISSION PASS (build only)\nRUNTIME NOT VERIFIED\nEND-TO-END NOT VERIFIED\nLIMITATION: Local unsigned observations; no authenticated source-to-artifact attestation\n"
+    },
+    "v4": {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "scripts/demo_release_admission_v4.py",
+        "--profile",
+        "demo-local",
+        "--candidate",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/local-candidate.v4.json",
+        "--approval",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/local-approval.v4.json",
+        "--web-evidence-root",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/web",
+        "--api-evidence-root",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm",
+        "--web-repo",
+        "/Users/yincheng/development/personai-web",
+        "--api-repo",
+        "/Users/yincheng/development/personai-api"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "SOURCE PROVENANCE PASS (local observations)\nCOMBINED ADMISSION PASS (build only)\nRUNTIME NOT VERIFIED\nEND-TO-END NOT VERIFIED\nLIMITATION: Local unsigned observations; no authenticated source-to-artifact attestation\n"
+    },
+    "web": {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "scripts/demo_runtime_assembly.py",
+        "verify",
+        "--web-repo",
+        "/Users/yincheng/development/personai-web",
+        "--api-repo",
+        "/Users/yincheng/development/personai-api",
+        "--evidence",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9",
+        "--api-evidence",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm",
+        "--public-evidence",
+        "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp",
+        "--run-id",
+        "phase2c2-20261105-c"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "OFFLINE WEB ASSEMBLY PASS\nRUNTIME NOT VERIFIED\nEND-TO-END NOT VERIFIED\n"
+    }
+  },
+  "tests": {
+    "full_offline": {
+      "tests": 294,
+      "new_tests": 40,
+      "existing_tests": 254,
+      "result": "PASS",
+      "python": "CPython 3.12.13"
+    },
+    "new_tests_network_denied": {
+      "tests": 40,
+      "result": "PASS"
+    },
+    "optional_outer_sandbox_full_suite": {
+      "result": "FAIL (unsupported nested runner)",
+      "exit_code": 1,
+      "tests": 220,
+      "failures": 7,
+      "errors": 7,
+      "causes": [
+        "nested sandbox_apply Operation not permitted",
+        "Git fixture commit exit 128"
+      ]
+    },
+    "logs": {
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/tmp/final-cpython312-offline-suite.log": "4a241dd8171921faa2ae2486495020add35a24c0315622a1681f3f3af88e2293",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/tmp/final-network-denied-assembly-tests.log": "d3a3b06efcc0df6256ca53f778e240ffd65342f98cb8847b43dc6ebb0808eada",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/tmp/final-network-denied-suite.log": "dd71099dbef0d2bcc14f34f4b58e896a8e7e8b1fa8a7253e5c5c028956449f77"
+    },
+    "lint_typecheck_vitest": "NOT RUN; no TS/TSX/application dependency changes"
+  },
+  "preservation": {
+    "comparison_scope": "Post-initial-assembly protection baseline through final checks; separate exact original admission revalidation covers approved input identity",
+    "entries": 2431,
+    "differences": {},
+    "emergency": {
+      "exists": true,
+      "git_head_probe_exit": 128,
+      "git_metadata_present": false,
+      "is_directory": true,
+      "is_symlink": false,
+      "path": "/Users/yincheng/development/personai-demo",
+      "scope": "Path metadata and failed read-only Git probe only; no emergency application/environment bytes read or used; not a mandatory assembly input"
+    },
+    "original_release_evidence_modified": false,
+    "development_env_imported": false,
+    "all_runtime_directories_0700": true,
+    "symlinks_remaining": 0
+  },
+  "runtime": "NOT VERIFIED",
+  "e2e": "NOT VERIFIED",
+  "prohibited_actions": "No application startup/listening ports, database provisioning/migrations/credentials, external services, deployment, push/PR/merge, or Phase 2C-3/2C-4 implementation",
+  "next_proposal": "Separately approve 45 exact missing wheel URLs/hashes and isolated offline installation/native checks first; only then scope private demo-local PostgreSQL provisioning under a new Phase 2C-3 authorization."
+}

@@ -7,23 +7,32 @@ const badgeVariants = cva(
   {
     variants: {
       tone: {
-        neutral: "border-border bg-muted text-muted-foreground",
-        info: "border-info/20 bg-info/10 text-info",
-        success: "border-success/20 bg-success/10 text-success",
-        warning: "border-warning/30 bg-warning/15 text-warning-foreground",
+        neutral:
+          "border-border bg-muted text-foreground/75 dark:text-muted-foreground",
+        info: "border-info/20 bg-info/10 text-[color:color-mix(in_oklab,var(--info)_55%,var(--foreground))] dark:text-info",
+        success:
+          "border-success/20 bg-success/10 text-[color:color-mix(in_oklab,var(--success)_55%,var(--foreground))] dark:text-success",
+        warning:
+          "border-warning/30 bg-warning/15 text-warning-foreground dark:text-warning",
         danger: "border-destructive/20 bg-destructive/10 text-destructive",
-        primary: "border-primary/20 bg-primary/10 text-primary",
+        primary:
+          "border-primary/20 bg-primary/10 text-[color:color-mix(in_oklab,var(--primary)_55%,var(--foreground))] dark:text-primary",
       },
     },
     defaultVariants: { tone: "neutral" },
-  },
+  }
 )
 
-type BadgeProps = React.ComponentProps<"span"> & VariantProps<typeof badgeVariants>
+type BadgeProps = React.ComponentProps<"span"> &
+  VariantProps<typeof badgeVariants>
 
 function Badge({ className, tone, ...props }: BadgeProps) {
   return (
-    <span data-slot="badge" className={cn(badgeVariants({ tone, className }))} {...props} />
+    <span
+      data-slot="badge"
+      className={cn(badgeVariants({ tone, className }))}
+      {...props}
+    />
   )
 }
 

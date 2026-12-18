@@ -1,0 +1,334 @@
+{
+  "phase": "2C-1",
+  "decision": "PASS (local build and admission only)",
+  "date_asia_taipei": "2026-10-31",
+  "sources": {
+    "web": "edd1197302983bab8f194047c834a595cb79b06b",
+    "api": "3e88c665a045aafd37036e5cccdce7230bc056e6"
+  },
+  "tooling_revision": "edd1197302983bab8f194047c834a595cb79b06b",
+  "baseline_2c0_commit": "fde0cd7",
+  "profile": "demo-local",
+  "public_config": {
+    "NEXT_PUBLIC_BETTER_AUTH_URL": "http://127.0.0.1:3100",
+    "NEXT_PUBLIC_API_BASE": "http://127.0.0.1:8100",
+    "NEXT_PUBLIC_WS_BASE": "ws://127.0.0.1:8100"
+  },
+  "public_config_fingerprint": "sha256:54aa4d8ca3e770b242a24669808b35ecc5fd7110fac544f739df24805251ce33",
+  "server_contract": {
+    "BETTER_AUTH_URL": "http://127.0.0.1:3100",
+    "BETTER_AUTH_TRUSTED_ORIGINS": "http://127.0.0.1:3100",
+    "AUTH_ISSUER": "http://127.0.0.1:3100",
+    "AUTH_AUDIENCE": "personai-api",
+    "AUTH_JWKS_URL": "http://127.0.0.1:3100/api/auth/jwks",
+    "CORS_ORIGINS": "http://127.0.0.1:3100"
+  },
+  "planned_database": {
+    "host": "127.0.0.1",
+    "port": 55433,
+    "database": "personai_demo_release",
+    "provisioned": false
+  },
+  "build": {
+    "command": [
+      "/opt/homebrew/bin/node",
+      "node_modules/next/dist/bin/next",
+      "build",
+      "--webpack"
+    ],
+    "started_at_utc": "2026-10-31T12:52:44.406703+00:00",
+    "ended_at_utc": "2026-10-31T12:52:55.364832+00:00",
+    "build_id": "l2z97VFr9obeyGzQ4CKIL",
+    "artifact_sha256": "baca069daf941f6a412000b1e7c569c642e9239dfbc1b475d201bad5503da7d8",
+    "output_manifest_sha256": "b1f39c0851a593ac9809bafd06f7d7abc0e6775966c42c0ec5ea922636fdc890",
+    "output_files": 215,
+    "toolchain": {
+      "file_entries": 57798,
+      "inventory_sha256": "259d27a31f83cfd8fb2ce187a39238c056def2b55948a1fa818d61be6dd1d893",
+      "node": "v26.12.1",
+      "bun": "1.4.4",
+      "packages": {
+        "next": "16.1.7",
+        "typescript": "5.9.3",
+        "better-auth": "1.6.9",
+        "react": "19.2.4",
+        "pg": "8.20.0"
+      }
+    },
+    "environment": {
+      "public": {
+        "NEXT_PUBLIC_BETTER_AUTH_URL": "http://127.0.0.1:3100",
+        "NEXT_PUBLIC_API_BASE": "http://127.0.0.1:8100",
+        "NEXT_PUBLIC_WS_BASE": "ws://127.0.0.1:8100"
+      },
+      "auth": {
+        "BETTER_AUTH_URL": "http://127.0.0.1:3100",
+        "BETTER_AUTH_TRUSTED_ORIGINS": "http://127.0.0.1:3100",
+        "AUTH_ISSUER": "http://127.0.0.1:3100",
+        "AUTH_AUDIENCE": "personai-api",
+        "AUTH_JWKS_URL": "http://127.0.0.1:3100/api/auth/jwks",
+        "CORS_ORIGINS": "http://127.0.0.1:3100"
+      },
+      "loaded_env_files": [],
+      "private_inputs": "ABSENT; runtime admission remains BLOCKED",
+      "database_target": "NOT CONFIGURED; planned 127.0.0.1:55433/personai_demo_release unprovisioned"
+    },
+    "next_env_observations": 7,
+    "all_next_env_observations_valid": true,
+    "frozen_lock": {
+      "command": [
+        "/Users/yincheng/.bun/bin/bun",
+        "install",
+        "--frozen-lockfile",
+        "--offline",
+        "--ignore-scripts",
+        "--backend=copyfile",
+        "--no-env-file",
+        "--cache-dir=/Users/yincheng/.bun/install/cache"
+      ],
+      "exit_code": 0,
+      "network": "DENIED",
+      "bun_lock_before": "dde8024ee2439b03d9e408cd4de084bcffdc7b2c1bd8f5adbc9af36d16e2fa22",
+      "bun_lock_after": "dde8024ee2439b03d9e408cd4de084bcffdc7b2c1bd8f5adbc9af36d16e2fa22"
+    },
+    "preserved_entries": 2181,
+    "original_checkout_unchanged": true,
+    "exported_source_changes": []
+  },
+  "candidate_sha256": "af1cecb151764106b10bb40867ffd49ef0477485c861ff8a3dfca852fd80bc4a",
+  "approval_sha256": "eb2bd49a1db12644f4e775aa1fad06ea6416ef34128b57c895d5ca00fbb02ca5",
+  "approval_scope": "Agent-reviewed unsigned local approval under user authorization; no authenticated builder attestation",
+  "admission": {
+    "command": [
+      "/opt/miniconda3/bin/python3",
+      "-B",
+      "scripts/demo_release_admission_v4.py",
+      "--profile",
+      "demo-local",
+      "--candidate",
+      "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/local-candidate.v4.json",
+      "--approval",
+      "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/local-approval.v4.json",
+      "--web-evidence-root",
+      "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/web",
+      "--api-evidence-root",
+      "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm",
+      "--web-repo",
+      "/Users/yincheng/development/personai-web",
+      "--api-repo",
+      "/Users/yincheng/development/personai-api"
+    ],
+    "exit_code": 0,
+    "stdout": "SOURCE PROVENANCE PASS (local observations)\nCOMBINED ADMISSION PASS (build only)\nRUNTIME NOT VERIFIED\nEND-TO-END NOT VERIFIED\nLIMITATION: Local unsigned observations; no authenticated source-to-artifact attestation\n",
+    "stderr": ""
+  },
+  "tests": {
+    "baseline_offline": {
+      "tests": 210,
+      "result": "PASS"
+    },
+    "focused_v4": {
+      "tests": 43,
+      "result": "PASS"
+    },
+    "real_next_loader": {
+      "tests": 1,
+      "subcases": 9,
+      "result": "PASS"
+    },
+    "complete_offline": {
+      "tests": 254,
+      "result": "PASS"
+    },
+    "vitest": {
+      "files": 23,
+      "tests": 184,
+      "result": "PASS"
+    },
+    "full_lint": {
+      "files": 96,
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    "precommit_typecheck": "PASS; complete tsconfig after isolated typegen",
+    "postbuild_typecheck": {
+      "command": [
+        "/opt/homebrew/bin/node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ],
+      "exit_code": 0,
+      "scope": "full tsconfig, fresh production generated types, no original checkout writes",
+      "network": "DENIED"
+    },
+    "precommit_quality": {
+      "precommit-install": {
+        "command": [
+          "/Users/yincheng/.bun/bin/bun",
+          "install",
+          "--frozen-lockfile",
+          "--offline",
+          "--ignore-scripts",
+          "--backend=copyfile",
+          "--no-env-file",
+          "--cache-dir=/Users/yincheng/.bun/install/cache"
+        ],
+        "exit_code": 0,
+        "network": "DENIED"
+      },
+      "precommit-typegen": {
+        "command": [
+          "/opt/homebrew/bin/node",
+          "node_modules/next/dist/bin/next",
+          "typegen"
+        ],
+        "exit_code": 0,
+        "network": "DENIED"
+      },
+      "precommit-typecheck": {
+        "command": [
+          "/opt/homebrew/bin/node",
+          "node_modules/typescript/bin/tsc",
+          "--noEmit",
+          "--incremental",
+          "false"
+        ],
+        "exit_code": 0,
+        "network": "DENIED"
+      },
+      "precommit-lint": {
+        "command": [
+          "/opt/homebrew/bin/node",
+          "node_modules/eslint/bin/eslint.js",
+          ".",
+          "--format",
+          "json"
+        ],
+        "exit_code": 0,
+        "network": "DENIED"
+      },
+      "precommit-vitest": {
+        "command": [
+          "/opt/homebrew/bin/node",
+          "node_modules/vitest/vitest.mjs",
+          "run"
+        ],
+        "exit_code": 0,
+        "network": "DENIED"
+      }
+    }
+  },
+  "public_preservation": {
+    "artifacts_candidate_approval": {
+      "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp/web-next-output.tar.gz": {
+        "expected": "734991f733b2fac8b903900228444990d900a53b3421b210c8bf70a3f6f71c33",
+        "actual": "734991f733b2fac8b903900228444990d900a53b3421b210c8bf70a3f6f71c33"
+      },
+      "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp/final-release-candidate.v3.json": {
+        "expected": "3e1f0a6d984556d1c2be2636557bf553a8a69c712cccfd615d13c07f6d34e9d9",
+        "actual": "3e1f0a6d984556d1c2be2636557bf553a8a69c712cccfd615d13c07f6d34e9d9"
+      },
+      "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp/final-release-approval.v3.json": {
+        "expected": "e97ca032a912786fe408d2c33990aa8f1b1730a250d9c67a6ba060cd6a508d0b",
+        "actual": "e97ca032a912786fe408d2c33990aa8f1b1730a250d9c67a6ba060cd6a508d0b"
+      },
+      "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm/personai_api-0.0.1-py3-none-any.whl": {
+        "expected": "aa9bfc8d27bd9ac75e5954e77eae4529fa9a60cc38c79d2c15eeecd81beaad4f",
+        "actual": "aa9bfc8d27bd9ac75e5954e77eae4529fa9a60cc38c79d2c15eeecd81beaad4f"
+      }
+    },
+    "historical_tooling_files_unchanged": [
+      "scripts/demo_provenance.py",
+      "scripts/demo_provenance.schema.v1.json",
+      "scripts/demo_build_evidence.py",
+      "scripts/demo_build_evidence.schema.v2.json",
+      "scripts/demo_release_admission.py",
+      "scripts/demo_release_admission.schema.v3.json",
+      "scripts/demo_build_isolation.py",
+      "scripts/demo_next_env_observer.cjs"
+    ],
+    "public_build_id": "Ep8oiZ87kpf2OwMzBaHxL",
+    "original_approval_revalidated_before_local_build": true
+  },
+  "browser_bundle_origins": {
+    "http://127.0.0.1:3100": [
+      "next/static/chunks/688-3bedf86acc7ade35.js",
+      "next/static/chunks/app/inbody/page-a9e0fece01b56bf8.js",
+      "next/static/chunks/app/layout-51efc754304e83da.js",
+      "next/static/chunks/app/login/page-e905b15e0cf263ee.js",
+      "next/static/chunks/app/pk/page-4edcf131aae2e407.js",
+      "next/static/chunks/app/register/page-2b45cc30d6c6298a.js"
+    ],
+    "http://127.0.0.1:8100": [
+      "next/static/chunks/688-3bedf86acc7ade35.js",
+      "next/static/chunks/app/inbody/page-a9e0fece01b56bf8.js"
+    ],
+    "ws://127.0.0.1:8100": [
+      "next/static/chunks/459-ae0e227013cc71fd.js"
+    ],
+    "https://demo.yincheng.app": [],
+    "https://api-demo.yincheng.app": [],
+    "trycloudflare.com": []
+  },
+  "gates": {
+    "phase_2c0_git_baseline": "PASS",
+    "demo_local_configuration_contract": "PASS",
+    "profile_aware_admission_validation": "PASS",
+    "web_production_build": "PASS",
+    "web_build_id_and_artifact_digest": "PASS",
+    "api_wheel_build_evidence_compatibility": "PASS",
+    "full_typecheck": "PASS",
+    "full_lint": "PASS",
+    "offline_tests": "PASS",
+    "local_combined_build_admission": "PASS",
+    "runtime_readiness": "NOT VERIFIED",
+    "e2e_readiness": "NOT VERIFIED"
+  },
+  "evidence_root": "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9",
+  "web_evidence_root": "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/web",
+  "api_evidence_root": "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm",
+  "remaining_blockers": [
+    "Runtime assembly not implemented",
+    "API runtime transitive lock/wheelhouse/venv/native compatibility not validated",
+    "Database, roles, migrations, auth SQL, RLS policies and secrets not provisioned",
+    "Supervisor, live identity, loopback egress and auth/API/WS/E2E not verified",
+    "MediaPipe default remote WASM/model inputs remain a separate offline runtime concern"
+  ],
+  "scope": "No services, DB provisioning, auth requests, external service operations, public deployment, emergency demo access, worktrees, pushes, merges or PRs",
+  "evidence_digests": {
+    "baseline-210-offline.log": "ac9e4d7bfe47d1cdc1a972c78c80b2632a8e068fd15bc730458c12824f6b3976",
+    "focused-v4-offline.log": "3f8e47b729f1f74d3defbd5e0b64d5dc21dbf89594893b86b8093abc54d5d55e",
+    "focused-real-loader.log": "a93310f94dc8a70134c4fe1c1c4c9700c9270c70caa8d3ea38fc3d781c80975b",
+    "precommit-offline.log": "eee70f7deec3644c4dc393537a54854dc659ea965743abc89219dd2469b33834",
+    "precommit-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "precommit-lint.log": "e493c160f7fee92ea43ca670efe94705d247c0a16bd1b1a9ec291be661fc492f",
+    "precommit-vitest.log": "69e4bf9d7eb9799ed6f664cd15b1c74dc43688caae1abca645ac57097af8ea84",
+    "postbuild-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local-candidate.v4.json": "af1cecb151764106b10bb40867ffd49ef0477485c861ff8a3dfca852fd80bc4a",
+    "local-approval.v4.json": "eb2bd49a1db12644f4e775aa1fad06ea6416ef34128b57c895d5ca00fbb02ca5",
+    "local-admission-result.json": "39571f54037057fd46669a18e2e4c96265858b8e60b3d6a046c48633a32a203e"
+  },
+  "workspace_cleanup": [
+    {
+      "workspace": "/private/tmp/personai-build-a8g4e0ki",
+      "evidence": "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-g3h9oiqz",
+      "removed_owned_workspace": true,
+      "guard": "owner UID, 0700 mode, unique token, full preserved evidence digests"
+    },
+    {
+      "workspace": "/private/tmp/personai-build-t9esi4fb",
+      "evidence": "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9",
+      "removed_owned_workspace": true,
+      "guard": "owner UID, 0700 mode, unique token, full preserved evidence digests"
+    },
+    {
+      "workspace": "/private/tmp/personai-build-l249wc3y",
+      "evidence": "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/web",
+      "removed_owned_workspace": true,
+      "guard": "owner UID, 0700 mode, unique token, full preserved evidence digests"
+    }
+  ]
+}

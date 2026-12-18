@@ -1,0 +1,36 @@
+/* Keep small labels legible on both the page and tinted training panels. */
+:global(.light) .training {
+  --muted-foreground: color-mix(
+    in oklab,
+    var(--foreground) 60%,
+    var(--background)
+  );
+}
+
+.training button[data-variant="default"] {
+  background-color: color-mix(in oklab, var(--primary) 78%, black);
+}
+
+.training button[data-variant="default"]:hover {
+  background-color: color-mix(in oklab, var(--primary) 70%, black);
+}
+
+.training button[data-variant="destructive"] {
+  color: color-mix(in oklab, var(--destructive) 65%, var(--foreground));
+}
+
+.success {
+  color: var(--success);
+}
+
+.warning {
+  color: var(--warning);
+}
+
+:global(.light) .success {
+  color: color-mix(in oklab, var(--success) 55%, var(--foreground));
+}
+
+:global(.light) .warning {
+  color: color-mix(in oklab, var(--warning) 50%, var(--foreground));
+}

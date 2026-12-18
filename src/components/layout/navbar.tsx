@@ -141,7 +141,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl select-none">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-4 md:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/./logo.png" alt="PersonAI" width={36} height={36} />
+          <Image src="/logo.png" alt="PersonAI" width={36} height={36} />
           <span className="text-sm font-semibold tracking-tight">PersonAI</span>
         </Link>
         {!isAuthRoute ? (

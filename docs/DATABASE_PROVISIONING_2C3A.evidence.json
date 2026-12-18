@@ -1,0 +1,462 @@
+{
+  "phase": "2C-3A",
+  "date_asia_taipei": "2026-11-05",
+  "gate": "PASS (offline provisioning contract review only)",
+  "repositories": {
+    "web": {
+      "path": "/Users/yincheng/development/personai-web",
+      "branch": "chore/demo-reliability-foundation",
+      "entry_head": "c7212b1c8f352d6faf51cd954edc993aa178560a",
+      "entry_clean": true
+    },
+    "api": {
+      "path": "/Users/yincheng/development/personai-api",
+      "branch": "chore/demo-reliability-foundation",
+      "head": "3e88c665a045aafd37036e5cccdce7230bc056e6",
+      "entry_clean": true,
+      "modified": false
+    }
+  },
+  "existing_inputs": {
+    "phase": "2C-3A",
+    "date_asia_taipei": "2026-11-05",
+    "api_assembly_manifest": {
+      "path": "/Users/yincheng/.local/share/personai-runtime/demo-local/api/phase2c2a-20261105-a/assembly-manifest.json",
+      "sha256": "69e6b7bb9c2cf851e38b8f36fee2d84107b8d614a4fc072b0322b9dac35de867",
+      "assembly_digest": "3b2ce477d5e386a24afbe0b6230fdc34e75b916b769061f73ecf32a463583586",
+      "regular_files_revalidated": 5179,
+      "evidence_receipts_revalidated": 38
+    },
+    "migration": {
+      "manifest_sha256": "b9c718b1834324825c1e543c8fc0ed3400303fdecad7431f5b56fd079007a17a",
+      "bundle_digest": "dea9c5813d9980e71af9d0c3ca470034f337c4f340a47667bcf77319a0fb99f5",
+      "files": {
+        "alembic.ini": {
+          "sha256": "85d08fc167caaffc7f1c69cd8a0aa9fdb736fe05e5118ccb8e3e699c63464bfe",
+          "last_change_commit": "a47d67af43b5ca47bf92fbac8d2a596854c7c2f7"
+        },
+        "alembic/env.py": {
+          "sha256": "fd01e3a2aa8ccd6057c6fcac860ef50d9c16f13a50e67d6be87cb18783e977c6",
+          "last_change_commit": "990a622928c3732dc71e50bc7fe2f3d0c4bfc1f9"
+        },
+        "alembic/script.py.mako": {
+          "sha256": "9e4ffdacdeffd4bdef1251bd989ce1471c2e5d5bd1ad9b250bc20f78640feeb3",
+          "last_change_commit": "990a622928c3732dc71e50bc7fe2f3d0c4bfc1f9"
+        },
+        "alembic/versions/0001_create_application_tables.py": {
+          "sha256": "593b51eddea91a9600755484aea012e7df5105e428b5c0081ce95c48d97a93e1",
+          "last_change_commit": "990a622928c3732dc71e50bc7fe2f3d0c4bfc1f9"
+        },
+        "alembic/versions/0002_protect_public_tables.py": {
+          "sha256": "b0f57e71ce3e53065cda4c97790579713f4c708ae6228c71f6af021806cd889f",
+          "last_change_commit": "990a622928c3732dc71e50bc7fe2f3d0c4bfc1f9"
+        },
+        "alembic/versions/0003_create_body_profile_architecture.py": {
+          "sha256": "a5a624cbfeb715459ff0b1e49ac7f5cafbe42269b9772cd9b42c0e0f73a87149",
+          "last_change_commit": "a47d67af43b5ca47bf92fbac8d2a596854c7c2f7"
+        },
+        "alembic/versions/0004_make_workout_calories_nullable.py": {
+          "sha256": "808ced57d4720647a51dc574b09e3f5269cbf355cd7f0c722316c4c8e9f9efbe",
+          "last_change_commit": "a47d67af43b5ca47bf92fbac8d2a596854c7c2f7"
+        },
+        "src/personai_api/__about__.py": {
+          "sha256": "9cf9f2d49ccdf8bafee75008c33a2a37958672dc2eed040a1f8bb4fb2eafbf7e",
+          "last_change_commit": "120f62cf32870738b5148e53b364007f25667d33"
+        },
+        "src/personai_api/__init__.py": {
+          "sha256": "3e5ddf19547d134d4af330317380419cefa2e4935c3130de34d19d50cbabb0ab",
+          "last_change_commit": "120f62cf32870738b5148e53b364007f25667d33"
+        },
+        "src/personai_api/config.py": {
+          "sha256": "37af48a0ed323305873c926e48f70bd3939bdd97e3ff5182b4c320bf45f210a6",
+          "last_change_commit": "a47d67af43b5ca47bf92fbac8d2a596854c7c2f7"
+        },
+        "src/personai_api/database.py": {
+          "sha256": "fa8e88dd852aa5995a9b83825839fc2559e7b20dadf5b5d32951ed6617ad2568",
+          "last_change_commit": "990a622928c3732dc71e50bc7fe2f3d0c4bfc1f9"
+        },
+        "src/personai_api/db_models.py": {
+          "sha256": "6ed363419b709dc512a93975c6e6bb288b0d587198843f946c423b103e9a06d4",
+          "last_change_commit": "a47d67af43b5ca47bf92fbac8d2a596854c7c2f7"
+        }
+      }
+    },
+    "binaries": {
+      "postgres": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/postgres",
+        "sha256": "ffbcf8a86e62badabb6203875aa4cb3e3058e805f546b150d5b0a5b941cb4774",
+        "uid": 501,
+        "mode": "0o555"
+      },
+      "initdb": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/initdb",
+        "sha256": "1ce41b10b97febf08ebc9179de95218160cb2f7db00bfc1410f09fc773332163",
+        "uid": 501,
+        "mode": "0o555"
+      },
+      "pg_ctl": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/pg_ctl",
+        "sha256": "1bfdfe072b1316b6951fd54d83b4354ac40282061b52a02a9c47c04a57a4aa11",
+        "uid": 501,
+        "mode": "0o555"
+      },
+      "pg_controldata": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/pg_controldata",
+        "sha256": "4d36f48b250ab3bf0e13aee1686b765aa3ba2b9ad7f5b9450f0542e795cb0e2e",
+        "uid": 501,
+        "mode": "0o555"
+      },
+      "psql": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/psql",
+        "sha256": "43a7ffb46aeac38f7777bcba189eeb9377133e9354b048f35c4954c09a918b9f",
+        "uid": 501,
+        "mode": "0o555"
+      },
+      "pg_dump": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/pg_dump",
+        "sha256": "1940e111dec797165446f1df3b9943b03a9a4ca52d318c2f32d8bbabb3b2236b",
+        "uid": 501,
+        "mode": "0o555"
+      },
+      "pg_restore": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/pg_restore",
+        "sha256": "e94d0b079ce1c8c7ef7f35d64d20ac74ad6c7c1973fc8f3533d65ed8c63ab915",
+        "uid": 501,
+        "mode": "0o555"
+      },
+      "pg_config": {
+        "path": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/pg_config",
+        "sha256": "719815f0ea96fb365890bdb2730df7ccce5821cd866644f52027cc2b16828765",
+        "uid": 501,
+        "mode": "0o555"
+      }
+    },
+    "port_check": {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-iTCP:55433",
+        "-sTCP:LISTEN",
+        "-Fpcun"
+      ],
+      "exit_code": 1,
+      "listener_observed": false,
+      "scope": "read-only lsof; race-sensitive, not instance authorization"
+    },
+    "cluster_system_identifier": "NOT CREATED; no initdb or pg_controldata against target",
+    "target_pgdata_exists": false,
+    "runtime": "NOT VERIFIED",
+    "e2e": "NOT VERIFIED",
+    "postgres_dynamic_libraries": {
+      "/opt/homebrew/opt/gettext/lib/libintl.8.dylib": {
+        "sha256": "0c6d618e75fea85cc3d631e164a71766fba9341d19ce1f723300c52e63037c51",
+        "storage": "regular file"
+      },
+      "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib": {
+        "sha256": "e2847c4613b386683c234913ae3b7b04299254096caf7616e3b3cd9bb97a39ab",
+        "storage": "regular file"
+      },
+      "/opt/homebrew/opt/lz4/lib/liblz4.1.dylib": {
+        "sha256": "be3414171e667ff38a542d6dcdef1e2f0f04028e4a6080f2c164afff38b0d9b7",
+        "storage": "regular file"
+      },
+      "/usr/lib/libxml2.2.dylib": {
+        "sha256": null,
+        "storage": "platform dyld/shared cache or non-file"
+      },
+      "/usr/lib/libpam.2.dylib": {
+        "sha256": null,
+        "storage": "platform dyld/shared cache or non-file"
+      },
+      "/opt/homebrew/opt/openssl@3/lib/libssl.3.dylib": {
+        "sha256": "ebee4a51513f22f6efc6d3b9ff9d638015d2d924c0e443b31df2735798cb8dcb",
+        "storage": "regular file"
+      },
+      "/opt/homebrew/opt/openssl@3/lib/libcrypto.3.dylib": {
+        "sha256": "380d32d4d229136f9ded004906634491c8d416779d031abadc3d6463b1ef8e3d",
+        "storage": "regular file"
+      },
+      "/opt/homebrew/opt/krb5/lib/libgssapi_krb5.2.2.dylib": {
+        "sha256": "d4e2927dfa566dae55ffc8064057e1b0625af8b3765876812fc016c78d9f20ae",
+        "storage": "regular file"
+      },
+      "/usr/lib/libz.1.dylib": {
+        "sha256": null,
+        "storage": "platform dyld/shared cache or non-file"
+      },
+      "/usr/lib/libSystem.B.dylib": {
+        "sha256": null,
+        "storage": "platform dyld/shared cache or non-file"
+      },
+      "/System/Library/Frameworks/LDAP.framework/Versions/A/LDAP": {
+        "sha256": null,
+        "storage": "platform dyld/shared cache or non-file"
+      },
+      "/opt/homebrew/opt/icu4c@78/lib/libicui18n.78.dylib": {
+        "sha256": "f319e50c965a1a0065d2cc5595d8553ff60b0e78a2e76bc3173774fd112de9ed",
+        "storage": "regular file"
+      },
+      "/opt/homebrew/opt/icu4c@78/lib/libicuuc.78.dylib": {
+        "sha256": "177dab8ae0bf0b1357d7ec6404a1e145bcc3d927aa15c3064171d23b2a1fd263",
+        "storage": "regular file"
+      }
+    },
+    "postgres_file_identity": "/opt/homebrew/Cellar/postgresql@17/17.11/bin/postgres: Mach-O 64-bit executable arm64",
+    "macos_identity": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2\nBuildVersion:\t\t26B123"
+  },
+  "admissions": {
+    "v4": {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "scripts/demo_release_admission_v4.py",
+        "--profile",
+        "demo-local",
+        "--candidate",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/local-candidate.v4.json",
+        "--approval",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/local-approval.v4.json",
+        "--web-evidence-root",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9/web",
+        "--api-evidence-root",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm",
+        "--web-repo",
+        "/Users/yincheng/development/personai-web",
+        "--api-repo",
+        "/Users/yincheng/development/personai-api"
+      ],
+      "exit_code": 0,
+      "stdout": "SOURCE PROVENANCE PASS (local observations)\nCOMBINED ADMISSION PASS (build only)\nRUNTIME NOT VERIFIED\nEND-TO-END NOT VERIFIED\nLIMITATION: Local unsigned observations; no authenticated source-to-artifact attestation\n",
+      "stderr": ""
+    },
+    "api": {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "scripts/demo_api_runtime_lock.py",
+        "--verify",
+        "--wheel",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm/personai_api-0.0.1-py3-none-any.whl",
+        "--destination",
+        "/Users/yincheng/.local/share/personai-runtime/demo-local/api/phase2c2-20261105-b",
+        "--api-repo",
+        "/Users/yincheng/development/personai-api",
+        "--api-source-manifest",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm/api.source.json"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS (complete offline inputs; installation not performed)\nMIGRATION INPUTS PASS (static only)\nRUNTIME NOT VERIFIED\n",
+      "stderr": ""
+    },
+    "web": {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "scripts/demo_runtime_assembly.py",
+        "verify",
+        "--web-repo",
+        "/Users/yincheng/development/personai-web",
+        "--api-repo",
+        "/Users/yincheng/development/personai-api",
+        "--evidence",
+        "/Users/yincheng/.codex/backups/personai-phase2c1-20261031-drhysfq9",
+        "--api-evidence",
+        "/Users/yincheng/.codex/backups/personai-phase2b1r-20261030-2fkygpjm",
+        "--public-evidence",
+        "/Users/yincheng/.codex/backups/personai-phase2b1i-20261031-5md_yncp",
+        "--run-id",
+        "phase2c2-20261105-c"
+      ],
+      "exit_code": 0,
+      "stdout": "OFFLINE WEB ASSEMBLY PASS\nRUNTIME NOT VERIFIED\nEND-TO-END NOT VERIFIED\n",
+      "stderr": ""
+    }
+  },
+  "better_auth": {
+    "sql_status": "NOT APPROVED for application",
+    "generation": {
+      "status": "NOT APPROVED",
+      "method": "Exact auth@1.6.9 generateKyselySchema API; synthetic empty PostgreSQL catalog; no real driver or betterAuth initialization",
+      "versions": {
+        "auth": "1.6.9",
+        "betterAuth": "1.6.9",
+        "kysely": "0.28.17"
+      },
+      "secretProvided": false,
+      "network": "OS DENIED",
+      "deterministicDoubleGeneration": true,
+      "sha256": "49d89b5e28296f096f7f770e6b62cf5c824cc89badfd523943e741d7ab8a790c",
+      "probes": [
+        {
+          "sql": "SHOW search_path",
+          "parameters": []
+        },
+        {
+          "sql": "SELECT schema_name FROM information_schema.schemata WHERE schema_name = $1",
+          "parameters": [
+            "personai_auth"
+          ]
+        },
+        {
+          "fixture": "empty dedicated schema"
+        },
+        {
+          "sql": "SELECT table_name FROM information_schema.tables WHERE table_schema = $1 AND table_type = 'BASE TABLE'",
+          "parameters": [
+            "personai_auth"
+          ]
+        },
+        {
+          "sql": "SHOW search_path",
+          "parameters": []
+        },
+        {
+          "sql": "SELECT schema_name FROM information_schema.schemata WHERE schema_name = $1",
+          "parameters": [
+            "personai_auth"
+          ]
+        },
+        {
+          "fixture": "empty dedicated schema"
+        },
+        {
+          "sql": "SELECT table_name FROM information_schema.tables WHERE table_schema = $1 AND table_type = 'BASE TABLE'",
+          "parameters": [
+            "personai_auth"
+          ]
+        }
+      ]
+    },
+    "source_pins": {
+      "/Users/yincheng/.bun/install/cache/auth@1.6.9@@@1/package.json": "24b5fb968a5d53125b6321b02759ea47bd8c401849e22b0aee54ca2c5025fd2f",
+      "/Users/yincheng/.bun/install/cache/auth@1.6.9@@@1/dist/api.mjs": "5a44fa0b887eb4472df700a16a3f7135be3e5df70bf709e25395a29317a2e254",
+      "/Users/yincheng/.bun/install/cache/auth@1.6.9@@@1/dist/index.mjs": "8f7e925c0973fb951f4a89daaf1aa87cfaed414551a18e10c67791506dd5c18e",
+      "/Users/yincheng/development/personai-web/src/lib/auth.ts": "bea6ded24019b9850ca7c916b24a3ce091b1014c1b3cdd0e8ad7f7af111dc3a9",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/src/lib/auth.ts": "bea6ded24019b9850ca7c916b24a3ce091b1014c1b3cdd0e8ad7f7af111dc3a9",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/node_modules/better-auth/package.json": "2b87a072ac4f2f8993cebdb63972a2774c91894d0146b87987369220bfaf8eb5",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/node_modules/better-auth/dist/db/get-migration.mjs": "30fc31d9963ae18385d34d1601d07b67d397936795921cdb7391707005f6e892",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/node_modules/better-auth/dist/db/get-schema.mjs": "1c7828de643d5c698a722923badac0a92a42f6ffddef6537683b6c61e8fbe842",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/node_modules/better-auth/dist/plugins/jwt/adapter.mjs": "06b8fbea60513c7ee4e6c8b8fabe78372143b02bfe24b4f9ecebc33860fc68e2",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/node_modules/better-auth/dist/plugins/jwt/schema.mjs": "0533c7f5f23c71b6f9c3b35369f6fdaf27fef99658b13ef00c889c2d6fd25ec6",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/node_modules/@better-auth/kysely-adapter/dist/index.mjs": "51c288a54389e22da7426c5eb3b8b817bcec42d3c366546d20e988b83bc5444f",
+      "/Users/yincheng/.local/share/personai-runtime/demo-local/web/phase2c2-20261105-c/node_modules/kysely/package.json": "b8fcddd06494969cdfedbb5cc4eb9bfa9bf8d3050ad3556c98b6669895e60483"
+    },
+    "tool_environment_inventory": {
+      "path": "/Users/yincheng/qa/personai-db-2c3a-20261105/auth-tool-environment-inventory.json",
+      "sha256": "b101505ad8cac6c0d84dcb4e3bd36e44542487ef4ab650b3b8e464f63af7f497",
+      "entries": 2146
+    },
+    "original_cli_api_bytes_verified": true,
+    "application_auth_config_matches_approved_assembly": true,
+    "cli_front_end_executed": false,
+    "actual_db_introspection": false
+  },
+  "migration_review": {
+    "chain": {
+      "0001": null,
+      "0002": "0001",
+      "0003": "0002",
+      "0004": "0003"
+    },
+    "source_ast_validation": "PASS",
+    "separate_config": "scripts/database_migration_review/alembic.ini",
+    "separate_env": "scripts/database_migration_review/env.py",
+    "sqlalchemy": "2.0.51",
+    "alembic": "1.19.1",
+    "psycopg": "3.3.4",
+    "engine_acceptance": "NOT VERIFIED",
+    "launcher_and_live_catalog_collector": "NOT IMPLEMENTED; separately reviewed in 2C-3B"
+  },
+  "offline_tests": {
+    "argv": [
+      "/usr/bin/sandbox-exec",
+      "-f",
+      "/Users/yincheng/qa/personai-db-2c3a-20261105/tests-offline.sb",
+      "/opt/homebrew/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/Users/yincheng/development/personai-web/scripts/tests",
+      "-p",
+      "test_demo_database_review.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "network": "OS DENIED",
+    "environment": {
+      "HOME": "/Users/yincheng/qa/personai-db-2c3a-20261105/home",
+      "TMPDIR": "/Users/yincheng/qa/personai-db-2c3a-20261105/tmp",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1"
+    },
+    "log_sha256": "23aa354bdd835d3841d8b63e7f5dc4497c9dec490d4a22771301d1c662bb2715",
+    "count": 47
+  },
+  "existing_process_metadata": [
+    {
+      "pid": 16868,
+      "metadata": "16868     1   501 /opt/homebrew/Ce /opt/homebrew/Cellar/postgresql@17/17.11/bin/postgres -D /Users/yincheng/development/personai-demo/pgdata -p 55432 -h 127.0.0.1 -k /Users/yincheng/development/personai-demo/run",
+      "action": "READ ONLY; no connection/signal/file-content access"
+    }
+  ],
+  "changed_files_sha256": {
+    "config/database/demo-local/00-roles.sql": "5986b0c7ff56b124e52bda08dbff9e98b35b7e37b7e375cb50fd2d9bf1d05f85",
+    "config/database/demo-local/01-database.sql": "bf4905b3640cb04daf667795ff42896beee03e7c79794e085e0cc3deeb1ffb65",
+    "config/database/demo-local/10-schemas.sql": "7c2c2984d7aec13c28f9f13b8c7ee606dac066608cda3d2a0e6c9ec92be09399",
+    "config/database/demo-local/20-better-auth.generated.NOT_APPROVED.sql": "49d89b5e28296f096f7f770e6b62cf5c824cc89badfd523943e741d7ab8a790c",
+    "config/database/demo-local/21-better-auth-install.NOT_APPROVED.sql": "ad43095eea01580e24db7492eb7679b00034d7437544e576c1d630cf1712d76a",
+    "config/database/demo-local/30-runtime-grants-rls.sql": "3365a7343a72b5d9832bccb47e6a7e368fd57fd44a792df9753c3e4e4c58b5fc",
+    "config/database/demo-local/README.md": "58d67b6cb9e59313ca53454831fb2c0239ebc702da536ec2448946cd563b19fd",
+    "config/database/demo-local/better-auth-generation.evidence.json": "2fda709cf4e15f95bc22c486bb22ece85bf2083f23eed5f3f2db28dedfa02667",
+    "config/database/demo-local/contract.json": "018e64f625c57cfb397ade7e0390de96cb7f9697771ce367bc64a9921f1967ff",
+    "config/database/demo-local/pg_hba.conf": "2ed62d6e14af20607489ac514cda00684e1bd8192b7f4f89cb6d79f649cf2c9d",
+    "config/database/demo-local/postgresql.conf": "cba922b4d2156c53f76c82c49fe2f3a27c3c3137eb13673f2f65b67bc003bf84",
+    "docs/DATABASE_PROVISIONING_2C3A.md": "0c2429d76ac280276add8ca0d72b87abb715f19e5ed09a9d008f745c6cd2189a",
+    "scripts/database_migration_review/alembic.ini": "4a07a895cb75610acfa7d9c44cc0468ed13e76a368705474e31162cc49cab7a5",
+    "scripts/database_migration_review/env.py": "03a3d9f490a09347aae1907cc9782c28d503792465b414c926cd0d5b2c5e7cb4",
+    "scripts/demo_database_auth_generate.mjs": "b13b387b8e16937781e936f3f23bc3e64c2dfa47d581e64e4ad23222dbacd401",
+    "scripts/demo_database_review.py": "baed64a825ec3548b52132b062815be65946d44b44532f2b63a9d50623c5422e",
+    "scripts/tests/test_demo_database_review.py": "287980d46a6d04c93c233b2d49e8655341d990e59474e233a1b8ee6d7810f98e"
+  },
+  "evidence_root": "/Users/yincheng/qa/personai-db-2c3a-20261105",
+  "receipts_sha256": {
+    "run_offline_tests.py": "7abf8a4125e57c6d75e3f7e632c08520122d59e59f6e1ff3734c0f93ce0868eb",
+    "offline-tests.receipt.json": "f0fbd17d4f83a2356d54600a28c10469686d2870eb22dbac6faf295808570c00",
+    "postgres-linkage.txt": "912ac8af1a4e07fafb5f9a1e7df083a551e40b2c30846bb83c6b157a0be07959",
+    "offline-tests.initial.log": "691fa180d3b9335129ebe6cde3fb3ec605f5f975cdd34581a91733772a19bba9",
+    "v4-revalidation.json": "fd905c5720c91a4576ad83b93d27a06de075f34b606eb35e1a72f895133fddb4",
+    "revalidate_inputs.py": "a2864abb07f7966f2b5b41de56bf28bd5afd12a512c23e1a0a8f38c36520d58a",
+    "offline-tests.final.receipt.json": "a7a4c9493f89fb954d0bce96dc526a054d3e0f8aa80f4512d2cc3bf65ed3eecf",
+    "offline-tests.os-denied.log": "c7d5af1dc6698a36230f9b93f80cd3c9c12a8dbd48e8912b8ad7d4487bccade8",
+    "auth-offline.sb": "911b61296b1299a4b71b2199e03c30da6d716e0bf0663e5fdc7787b2fde5bba3",
+    "auth-install-attempts.json": "09dbf0e764a523502d63fccb94152aee426247b1d13673033c25d46a519f5472",
+    "offline-tests.final.log": "23aa354bdd835d3841d8b63e7f5dc4497c9dec490d4a22771301d1c662bb2715",
+    "web-revalidation.json": "4184b06ed38aafab2677dade8350e8db647c6d244d652993c6acec6206387996",
+    "tests-offline.sb": "1aad9102e44dc0dd9912013634ba885d1f160703721382daa815b07089a21105",
+    "api-revalidation.json": "b8ee214976dadd535f189d58ff44ddd473f098f4a9d268171c497eda28f67c21",
+    "assemble_review_evidence.py": "79151bd51321b76d96af9a13b6bdab841a7902522a380da8bcdcc80fa0763a81",
+    "inputs-revalidated.json": "b41a086ebaaa127883839111284e5d3b3ddb7d6943efd426546ef45bec079c71",
+    "offline-tests.corrected.log": "715e145605f70f06fd39e5bbecc4e867243b54dd20bb72715a1b55e2e3bf3712",
+    "auth-tool-environment-inventory.json": "b101505ad8cac6c0d84dcb4e3bd36e44542487ef4ab650b3b8e464f63af7f497"
+  },
+  "actions": {
+    "postgres_initialization": false,
+    "postgres_start_or_stop": false,
+    "live_sql": false,
+    "migrations": false,
+    "application_startup": false,
+    "credentials_generated": false,
+    "account_creation": false,
+    "supabase": false,
+    "cloudflare": false,
+    "emergency_changes": false,
+    "deployment": false,
+    "push_merge_pr": false
+  },
+  "runtime": "NOT VERIFIED",
+  "e2e": "NOT VERIFIED",
+  "next_phase": "No authorization inferred; smallest 2C-3B slice in report section 10"
+}
